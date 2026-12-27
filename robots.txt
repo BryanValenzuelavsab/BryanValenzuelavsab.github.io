@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bryanvalenzuelavsab.github.io/sitemap.xml
