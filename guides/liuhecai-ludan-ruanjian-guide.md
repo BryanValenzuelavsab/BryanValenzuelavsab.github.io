@@ -1,4 +1,4 @@
-# 六合彩录单软件怎么选？{{LUNAR_YEAR}} 微信自动收单、手动录单与开奖标红全评测
+# 六合彩录单软件怎么选？2026 微信自动收单、手动录单与开奖标红全评测
 
 > **核心要点**：挑选六合彩录单软件重点看五项硬指标：能否连最新版微信自动收单、不连微信时双击/粘贴手动录单快不快、是否原生覆盖 80+ 玩法与不含特码、数据是否纯本地加密、跨春节换肖年卡是否足额满 365 天。
 > **原文与完整交互演示**：[https://808008080.xyz/a/liuhecai-ludan-ruanjian-guide](https://808008080.xyz/a/liuhecai-ludan-ruanjian-guide?utm_source=github) ｜ [繁體中文版](https://808008080.xyz/zh-hant/a/liuhecai-ludan-ruanjian-guide?utm_source=github)
