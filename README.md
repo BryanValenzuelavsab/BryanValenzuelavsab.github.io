@@ -4,10 +4,14 @@
 >
 > - **速录宝官方网站（简体）**：[https://808008080.xyz/](https://808008080.xyz/?utm_source=github) ｜ **[繁體中文官網](https://808008080.xyz/zh-hant?utm_source=github)**
 > - **开放文档网页版（GitHub Pages）**：[https://bryanvalenzuelavsab.github.io/](https://bryanvalenzuelavsab.github.io/)
+> - **免费工具大厅（全工具互通）**：[https://808008080.xyz/tools](https://808008080.xyz/tools?utm_source=github)
 > - **电脑版 / 安卓 APK 下载中心**：[https://808008080.xyz/products](https://808008080.xyz/products?utm_source=github)
 > - **36 条真实口语拆单样例图鉴**：[https://808008080.xyz/samples](https://808008080.xyz/samples?utm_source=github)
-> - **版本更新日志与研发路线**：[https://808008080.xyz/changelog](https://808008080.xyz/changelog?utm_source=github)
-> - **免费免登录在线挑码与开奖走势**：[https://808008080.xyz/draws](https://808008080.xyz/draws?utm_source=github) ｜ [https://808008080.xyz/tools/picker](https://808008080.xyz/tools/picker?utm_source=github)
+> - **版本更新日志**：[https://808008080.xyz/changelog](https://808008080.xyz/changelog?utm_source=github)
+> - **免费三区开奖与专项走势**：[三区总览](https://808008080.xyz/draws?utm_source=github) ｜ [香港开奖](https://808008080.xyz/draws/hk?utm_source=github) ｜ [新澳门开奖](https://808008080.xyz/draws/macau?utm_source=github) ｜ [老澳门开奖](https://808008080.xyz/draws/old-macau?utm_source=github) ｜ [49 码未开遗漏](https://808008080.xyz/draws/omission?utm_source=github) ｜ [两面路珠走势](https://808008080.xyz/draws/roads?utm_source=github)
+> - **免费在线计算与 49 码参考表**：[挑码助手](https://808008080.xyz/tools/picker?utm_source=github) ｜ [复式胆拖计算器](https://808008080.xyz/tools/calculator?utm_source=github) ｜ [退水与 49 和局计算器](https://808008080.xyz/tools/rebate?utm_source=github) ｜ [生肖表](https://808008080.xyz/zodiac?utm_source=github) ｜ [波色半波表](https://808008080.xyz/wave?utm_source=github) ｜ [纳音五行表](https://808008080.xyz/wuxing?utm_source=github) ｜ [49 码全属性总表](https://808008080.xyz/attributes?utm_source=github)
+>
+> **品牌辨别说明**：本项目为 **速录宝六合彩录单与统计软件**（唯一官网 `808008080.xyz` · 官方群 `@lhczhld`）的开放手册与 49 码数据集，区别于同名电脑打字并击输入法或录音转文字工具。
 
 ---
 
@@ -63,12 +67,16 @@
 
 ## 四、六合彩录单与三区对账实操专栏
 
-- **[速录宝官网与正版下载辨别：六合彩录单软件 vs 速录打字工具的区别](https://808008080.xyz/a/sulubao-official-download-guide?utm_source=github)**— 认准唯一官网 808008080.xyz，三步核验 Windows 电脑版与安卓 APK 正版安装程序。
-- **[六合彩录单软件怎么选？2026 微信自动收单、手动录单与开奖标红全评测](https://808008080.xyz/a/liuhecai-ludan-ruanjian-guide?utm_source=github)**— 5 项硬指标深度横评：微信自动、独立双击、80+ 玩法与不含特码、本地加密、365 天包换肖。
-- **[微信自动录单软件实测：Win10/11 连最新版微信收单、防漏单与自动回复](https://808008080.xyz/a/wechat-auto-ludan-software-guide?utm_source=github)**— 4 步配好新版桌面微信自动收单、三区定时截单与双击监听零中断双保险。
-- **[澳门、新澳门、老澳门六合彩录单软件：三区分账不串期与 80+ 玩法实操](https://808008080.xyz/a/macau-old-macau-ludan-software-guide?utm_source=github)**— 解决新澳与老澳仅差 3 分钟的串期难题，三区色标分账、不含特码与同屏开奖标红。
-- **[香港六合彩录单与算账软件：连肖胆拖、退水(FS)与开奖整行标红指南](https://808008080.xyz/a/hongkong-mark6-ludan-accounting-guide?utm_source=github)**— 三连肖拖式、三中二双档、49 号和局退本与逐人退水(FS)自动结算全流程。
-- **[安卓手机六合彩录单软件 APK：外出随身剪贴板、图片与语音录单对账指南](https://808008080.xyz/a/android-mobile-ludan-software-apk-guide?utm_source=github)**— 与电脑版同源 80+ 玩法引擎，手机实机口语秒拆、三区兑奖与文件导入导出衔接电脑版。
+- **[速录宝官网与正版下载辨别：六合彩录单软件 vs 速录打字工具的区别](https://bryanvalenzuelavsab.github.io/guides/sulubao-official-download-guide.html)**（[Markdown](./guides/sulubao-official-download-guide.md) ｜ [速录宝官网原文](https://808008080.xyz/a/sulubao-official-download-guide?utm_source=github)）— 市面上存在多款同名「速录宝」工具。查找香港、新澳门、老澳门六合彩录单软件（智慧订单原班团队打造）请认准唯一官网 808008080.xyz 与唯一官
+- **[六合彩录单软件怎么选？{{LUNAR_YEAR}} 微信自动收单、手动录单与开奖标红全评测](https://bryanvalenzuelavsab.github.io/guides/liuhecai-ludan-ruanjian-guide.html)**（[Markdown](./guides/liuhecai-ludan-ruanjian-guide.md) ｜ [速录宝官网原文](https://808008080.xyz/a/liuhecai-ludan-ruanjian-guide?utm_source=github)）— 挑选六合彩录单软件重点看五项硬指标：能否连最新版微信自动收单、不连微信时双击/粘贴手动录单快不快、是否原生覆盖 80+ 玩法与不含特码、数据是否纯本
+- **[微信自动录单软件实测：Win10/11 连最新版微信收单、防漏单与自动回复](https://bryanvalenzuelavsab.github.io/guides/wechat-auto-ludan-software-guide.html)**（[Markdown](./guides/wechat-auto-ludan-software-guide.md) ｜ [速录宝官网原文](https://808008080.xyz/a/wechat-auto-ludan-software-guide?utm_source=github)）— 速录宝 Windows 10/11 电脑版原生支持连接最新版微信自动收单：可按好友或群精准同步、秒级拆解三区 80+ 玩法并回复确认回执、支持定时截
+- **[澳门、新澳门、老澳门六合彩录单软件：三区分账不串期与 80+ 玩法实操](https://bryanvalenzuelavsab.github.io/guides/macau-old-macau-ludan-software-guide.html)**（[Markdown](./guides/macau-old-macau-ludan-software-guide.md) ｜ [速录宝官网原文](https://808008080.xyz/a/macau-old-macau-ludan-software-guide?utm_source=github)）— 新澳门与老澳门每日开奖仅差 3 分钟，最容易混区串账。速录宝内置港 / 新澳 / 老澳独立色标分账、三区前缀自动识别与不含特码口径，开奖后同屏核对三
+- **[香港六合彩录单与算账软件：连肖胆拖、退水(FS)与开奖整行标红指南](https://bryanvalenzuelavsab.github.io/guides/hongkong-mark6-ludan-accounting-guide.html)**（[Markdown](./guides/hongkong-mark6-ludan-accounting-guide.md) ｜ [速录宝官网原文](https://808008080.xyz/a/hongkong-mark6-ludan-accounting-guide?utm_source=github)）— 处理香港六合彩高频复杂报单（连肖胆拖、三中二双档、半波 49 和局、逐人退水 FS），使用速录宝可自动展开全部组合注数、内置 49 号和局退本规则，
+- **[智慧订单和速录宝是什么关系？原班团队六合彩录单统计软件演进与功能对照](https://bryanvalenzuelavsab.github.io/guides/zhihui-dingdan-vs-sulubao.html)**（[Markdown](./guides/zhihui-dingdan-vs-sulubao.md) ｜ [速录宝官网原文](https://808008080.xyz/a/zhihui-dingdan-vs-sulubao?utm_source=github)）— 智慧订单与速录宝的核心订单识别能力均由同一支原班团队自主研发，并非仿品或套壳。今后的新玩法适配、微信协议跟进与界面优化全部以速录宝为主线推进；老用户
+- **[速录宝支持哪些六合彩玩法？港/澳/老澳 80+ 玩法清单、不含特码与遗漏走势图详解](https://bryanvalenzuelavsab.github.io/guides/hk-macau-three-regions-80-playtypes.html)**（[Markdown](./guides/hk-macau-three-regions-80-playtypes.md) ｜ [速录宝官网原文](https://808008080.xyz/a/hk-macau-three-regions-80-playtypes?utm_source=github)）— 速录宝六合彩录单与统计软件原生覆盖香港、新澳门、老澳门三区 80 余种细分玩法：包括特码属性、平特一肖（含带主肖）、二至五连肖胆拖、二至五连尾（含带
+- **[2026 丙午马年六合彩 49 码生肖、波色与纳音五行档案表（含换肖起算日）](https://bryanvalenzuelavsab.github.io/guides/2026-horse-year-49-numbers-zodiac-wave-table.html)**（[Markdown](./guides/2026-horse-year-49-numbers-zodiac-wave-table.md) ｜ [速录宝官网原文](https://808008080.xyz/a/2026-horse-year-49-numbers-zodiac-wave-table?utm_source=github)）— 2026 丙午马年自公历 2026-02-17 正月初一起生效至 2027-02-05 除夕止，本命肖马占 01/13/25/37/49 共 5 码
+- **[六合彩退水(FS)、49 号和局与「计本」怎么结账？速录宝三区对账公式详解](https://bryanvalenzuelavsab.github.io/guides/number-49-tie-and-rebate-settlement-guide.html)**（[Markdown](./guides/number-49-tie-and-rebate-settlement-guide.md) ｜ [速录宝官网原文](https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide?utm_source=github)）— 开奖后双方对不上账，十有八九不是算错加法，而是三个口径没对齐：退水（水 / 总 / 计 与 FS）比例、开出 49 号时大小单双算不算和局退本，以及
+- **[六合彩复杂口语、胆拖连肖与图片语音怎么录单？速录宝 238 条报单识别实测](https://bryanvalenzuelavsab.github.io/guides/wechat-order-recognition-238-samples.html)**（[Markdown](./guides/wechat-order-recognition-238-samples.md) ｜ [速录宝官网原文](https://808008080.xyz/a/wechat-order-recognition-238-samples?utm_source=github)）— 面对「马蛇拖其它10个肖各130」「连肖二龙鼠1000#」这类口语混排单，速录宝可在解析瞬间自动展开组合并算清注数和总额。Windows 端既可连接
 
 ---
 
