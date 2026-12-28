@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>六合彩退水(FS)、49 号和局与计本结算公式详解 | 速录宝</title>
+  <meta name="description" content="讲透六合彩开奖后结账最易起争议的三大口径：退水(水/总/计与FS)核算公式、特码开出49号时的两面和局退本规则、以及赔率含本与计本区别，附速录宝一键重算实操。" />
+  <link rel="canonical" href="https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide" />
+  <link rel="icon" type="image/png" href="https://808008080.xyz/app-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="六合彩退水(FS)、49 号和局与「计本」怎么结账？速录宝三区对账公式详解" />
+  <meta property="og:description" content="讲透六合彩开奖后结账最易起争议的三大口径：退水(水/总/计与FS)核算公式、特码开出49号时的两面和局退本规则、以及赔率含本与计本区别，附速录宝一键重算实操。" />
+  <meta property="og:url" content="https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide" />
+  <meta property="og:image" content="https://808008080.xyz/media/img-44ce4f421ba7643a8880.webp" />
+  <style>
+    :root {
+      --brand: #2E6FD1;
+      --brand-hover: #255DB8;
+      --brand-soft: rgba(46, 111, 209, 0.08);
+      --red: #C94A4A;
+      --green: #2E8B57;
+      --ink-1: #141820;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --line: rgba(15, 38, 80, 0.09);
+      --glass: rgba(255, 255, 255, 0.84);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink-1);
+      background:
+        radial-gradient(1080px 440px at 50% -90px, rgba(107, 155, 224, 0.18), transparent 66%),
+        linear-gradient(180deg, #FAFBFD 0%, #F3F6FB 100%);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -16px rgba(15, 45, 98, 0.16), 0 0 0 1px var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 760;
+      font-size: 14.5px;
+      color: var(--ink-1);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 24px; height: 24px; border-radius: 50%; }
+    .top-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .top-link:hover { background: var(--brand-soft); color: var(--brand); }
+    .top-cta {
+      font-size: 12.8px;
+      font-weight: 680;
+      color: #FFF;
+      background: var(--brand);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .top-cta:hover { background: var(--brand-hover); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 72px; }
+    .hero {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 42px -24px rgba(15, 45, 98, 0.12);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+    }
+    .sub { margin: 0 0 22px; color: var(--ink-2); font-size: 15px; max-width: 74ch; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.8px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #3879DC 0%, var(--brand) 100%);
+      color: #FFF;
+      box-shadow: 0 8px 20px -8px rgba(46, 111, 209, 0.42);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-sec {
+      background: #F5F8FC;
+      color: var(--brand-hover);
+      border: 1px solid rgba(46, 111, 209, 0.22);
+    }
+    .btn-sec:hover { background: rgba(46, 111, 209, 0.10); }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 860px) { .shots-grid { grid-template-columns: 1fr; } }
+    .shot-card {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-cap { padding: 12px 15px; }
+    .shot-cap strong { display: block; font-size: 14px; color: var(--ink-1); margin-bottom: 3px; }
+    .shot-cap span { font-size: 12.8px; color: var(--ink-3); display: block; }
+    .card {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px -22px rgba(15, 45, 98, 0.10);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .grid-2 .card { margin-top: 0; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .hint { font-size: 12.5px; color: var(--ink-3); }
+    .table-scroll { overflow-x: auto; }
+    table, .glass-table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--ink-3); font-weight: 650; font-size: 12.5px; }
+    .nowrap { white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; color: var(--ink-2); }
+    .benming {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 27px;
+      height: 23px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.3px;
+      font-weight: 700;
+      color: #FFF;
+      margin: 2px 3px 2px 0;
+    }
+    .w-red { background: var(--red); }
+    .w-blue { background: var(--brand); }
+    .w-green { background: var(--green); }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:focus { outline: none; }
+    .copy-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(46, 111, 209, 0.22); border-color: var(--brand); }
+    .copy-btn:hover { border-color: rgba(46, 111, 209, 0.35); color: var(--brand); background: #F1F5FB; }
+    .copy-btn.is-ok { background: rgba(46, 139, 87, 0.12); color: var(--green); border-color: rgba(46, 139, 87, 0.3); }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+      margin-top: 14px;
+    }
+    .link-box {
+      display: block;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .link-box:hover {
+      background: #FFFFFF;
+      border-color: rgba(46, 111, 209, 0.34);
+      transform: translateY(-1px);
+    }
+    .link-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .link-box strong { display: block; color: var(--brand-hover); margin-bottom: 5px; font-size: 14.8px; line-height: 1.38; }
+    .link-box span { font-size: 13px; color: var(--ink-3); display: block; line-height: 1.55; }
+    .prose h2 { margin: 26px 0 10px; font-size: 1.22rem; }
+    .prose h3 { margin: 18px 0 8px; font-size: 1.04rem; }
+    .prose p, .prose li { color: var(--ink-2); font-size: 15px; }
+    .prose img { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin: 12px 0; }
+    .prose a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+    .prose a:hover { text-decoration: underline; }
+    .tldr-box {
+      margin: 16px 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #F4F8FE;
+      border-left: 3.5px solid var(--brand);
+      color: var(--ink-1);
+      font-size: 14.5px;
+    }
+    footer { margin-top: 32px; font-size: 12.8px; color: var(--ink-3); text-align: center; }
+    footer a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://bryanvalenzuelavsab.github.io/">
+        <img src="https://808008080.xyz/app-icon.png" alt="速录宝" width="24" height="24" />
+        <span>速录宝 · 六合彩录单与统计开放手册</span>
+      </a>
+      <nav class="top-links" aria-label="快捷导航">
+        <a class="top-link" href="https://bryanvalenzuelavsab.github.io/">← 手册首页</a>
+        <a class="top-link" href="https://808008080.xyz/tools/picker?utm_source=github" rel="noopener">在线挑码助手</a>
+        <a class="top-link" href="https://808008080.xyz/products?utm_source=github" rel="noopener">Win / 安卓方案</a>
+        <a class="top-cta" href="https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide?utm_source=github" rel="noopener">在速录宝官网阅读 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card" style="margin-top:8px;padding:30px 32px;">
+      <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
+      <h1>六合彩退水(FS)、49 号和局与「计本」怎么结账？速录宝三区对账公式详解</h1>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
+        原文规范地址：<a href="https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide?utm_source=github" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide</a>
+        &nbsp;｜&nbsp;
+        <a href="https://808008080.xyz/zh-hant/a/number-49-tie-and-rebate-settlement-guide?utm_source=github" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
+      </div>
+      <div class="tldr-box"><strong>核心要点：</strong>开奖后双方对不上账，十有八九不是算错加法，而是三个口径没对齐：退水（水 / 总 / 计 与 FS）比例、开出 49 号时大小单双算不算和局退本，以及赔率本身有没有含本（计本设置）。理清这三条公式后，再配合速录宝兑奖页的「和局设置」与「计本」开关，就能一次出准对账单。</div>
+      <img src="https://808008080.xyz/media/img-44ce4f421ba7643a8880.webp" alt="速录宝开奖后三区盈亏结算与退水净盈亏汇总总表" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      <section style="margin:20px 0;">
+          <h2 style="margin:0 0 10px;font-size:1.15rem;">核心维度对照表</h2>
+          <div class="table-scroll">
+            <table class="glass-table">
+              <thead><tr><th>对账口径</th><th>标准计算公式 / 规则</th><th>常见分歧点</th><th>速录宝处理方式</th></tr></thead>
+              <tbody><tr><td><strong>退水（水 / FS）</strong></td><td>退水 = 订单总额 × 返水比例；净收(计) = 总额 − 退水</td><td>不同玩法返水点位不同（如特码与连肖点位不一），手工容易按统一比例算错</td><td>按申报人与玩法独立配置返水，逐组列明 水 / 总 / 计 与总 FS</td></tr><tr><td><strong>49 号和局</strong></td><td>特码开出 49 时，特码单双/大小/合单双/半波等通常作和局退回本金</td><td>部分地区 49 算和局退本，也有个别玩法不作和局</td><td>兑奖页底部内置「和局设置」，按当地规则预设即可自动重算</td></tr><tr><td><strong>计本 vs 含本</strong></td><td>含本中奖核算 = 中奖额 × 赔率；额外计本 = 中奖额 × (赔率 + 1)</td><td>一方按含本报 42 倍，另一方按净赔 41+1 理解，差出整份本金</td><td>兑奖页底部提供「计本」切换，一键统一双方结算口径</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      <div class="prose"><h2 id="对账单里最容易吵架的三个地方">对账单里最容易吵架的三个地方</h2>
+<p>开奖后核单，哪怕号码认得再准，只要下面三个结算口径没提前对齐，发出去的对账单还是会被对方追问半天。</p>
+<h2 id="一退水水-总-计-与-fs怎么算才清楚">一、退水（水 / 总 / 计 与 FS）怎么算才清楚？</h2>
+<p>在速录宝的兑奖原单对照和个人对账单里，你会看到两组简明缩写：</p>
+<ul><li><strong>水 / 总 / 计</strong>：例如三连肖两组合计 <code>总: 2600</code>，返水 4%，则 <code>水: 104</code>（<code>2600 × 4%</code>），扣水后实际净收 <code>计: 2496</code>（<code>2600 - 104</code>）。</li><li><strong>FS（返水汇总）与净盈亏</strong>：整期多笔订单汇总后，<code>最终盈亏 = (订单总额 − 总返水 FS) − 总中奖核算</code>。以实拍样例为例：总额 <code>94159</code>、<code>FS: 8688</code>、中奖核算 <code>35356</code>，计算 <code>94159 - 8688 - 35356 = +50115</code>，与账单显示完全吻合。</li></ul>
+<p><img src="https://808008080.xyz/media/img-37cebb0205e36b423a69.webp" alt="逐人兑奖明细：总额、FS退水、分玩法中奖核算与净盈亏" loading="lazy" decoding="async" class="md-img" /></p>
+<p>平时如果只需要临时手算一笔退水和盈亏，可以直接用站内免费的 <a href="https://808008080.xyz/tools/picker?utm_source=github" target="_blank" rel="noopener noreferrer">退水 (FS) 与开奖盈亏在线计算器</a>。</p>
+<h2 id="二开出-49-号的和局怎么处理">二、开出 49 号的「和局」怎么处理？</h2>
+<p>六合彩共 49 个号码（01～49），前 48 个号码恰好可以均分成单双（24/24）、大小（01-24 为小、25-48 为大）、合单合双等对称两半，唯独 <strong>49 号</strong> 是多出来的第 49 个数。</p>
+<p>因此行业惯例中，一旦特码开出 49 号，特码单双、特码大小、特码合单合双、半波等两面玩法通常按 <strong>和局（打和退本）</strong> 结算，既不判中奖核算也不没收本金（同时注意和局单一般不再重复计退水）。不过各地细则略有差异，速录宝在兑奖页底部专门放了 <strong>「和局设置」</strong> 按钮，按自己所在地区的规则设好一次，之后遇到 49 号自动按规矩结算。</p>
+<h2 id="三中奖核算时含本与计本的差别">三、中奖核算时「含本」与「计本」的差别</h2>
+<p>这是跨地区对账最常见的误会：</p>
+<ul><li><strong>含本赔率</strong>：报“特码 42 倍 / 平特一肖 2 倍”，意思是中奖 100 元总共赔 4200 元（或 200 元），这笔数里已经包含了本金；</li><li><strong>净赔率 + 计本</strong>：部分地区习惯报净赚倍数（例如 41 倍、1 倍），结算核算时再把中奖那份本金退回，即 <code>中奖注额 × (赔率 + 1)</code>。</li></ul>
+<p><img src="https://808008080.xyz/media/img-44ce4f421ba7643a8880.webp" alt="速录宝开奖后三区盈亏结算与退水净盈亏汇总总表" loading="lazy" decoding="async" class="md-img" /></p>
+<p>在速录宝「兑奖 → 盈亏统计」页底部，<strong>和局设置、导出表格、复制文本、复制图片、批量输出、计本</strong> 全都排在同一栏里。三区（香港 / 澳门 / 老澳门）横向汇总出总表后，核对完口径直接导出发账单即可，省去开奖后反复重算的麻烦。</p></div>
+      <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
+          <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
+          <div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：不同客户的返水比例不一样，速录宝能分开记吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">可以。速录宝支持在申报人档案里为不同客户、甚至同一客户的不同玩法单独设定返水比例，开奖后自动逐人汇总 FS。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：算好的三区盈亏表可以直接发图片还是只能发文字？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">两种都支持。兑奖结算页底部同时提供「导出表格」「复制文本」「复制图片」和「批量输出」，按对方习惯选择发送即可。</div>
+                </div>
+        </section>
+
+      <div style="margin-top:28px;padding:18px 20px;border-radius:16px;background:#F5F8FC;border:1px solid rgba(46,111,209,0.2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong style="display:block;font-size:15px;color:var(--ink-1);">下载速录宝完整客户端，拿日常真实报单免费体验</strong>
+          <span style="font-size:13px;color:var(--ink-3);">支持 Win10/11 连最新版微信自动收单、独立窗口双击手动录单与安卓 APK 随身统计。</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-sec" href="https://808008080.xyz/samples?utm_source=github" rel="noopener">36 条口语拆单样例</a>
+          <a class="btn btn-primary" href="https://808008080.xyz/products?utm_source=github" rel="noopener">前往速录宝官网下载中心 →</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      本文档同步自 <a href="https://808008080.xyz/?utm_source=github" rel="noopener">速录宝官网 (808008080.xyz)</a> · <a href="https://bryanvalenzuelavsab.github.io/">返回开放手册目录</a>
+    </footer>
+  </main>
+</body>
+</html>
