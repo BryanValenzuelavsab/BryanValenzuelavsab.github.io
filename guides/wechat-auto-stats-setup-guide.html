@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>微信自动收单防漏单、撤回单处理与手动双击双保险配置手册</title>
+  <meta name="description" content="面向 21:25–21:35 截单前真实高压场景：完整梳理 Win10/11 连最新版微信自动收单的白名单监控、三区定时封盘、撤回单与断连排障、双击监听双保险，以及必须人工复核的 4 类边界单。" />
+  <link rel="canonical" href="https://808008080.xyz/a/wechat-auto-stats-setup-guide" />
+  <link rel="icon" type="image/png" href="https://img.808008080.xyz/app-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="微信自动收单防漏单、撤回单排障与手动双击双保险配置 SOP" />
+  <meta property="og:description" content="面向 21:25–21:35 截单前真实高压场景：完整梳理 Win10/11 连最新版微信自动收单的白名单监控、三区定时封盘、撤回单与断连排障、双击监听双保险，以及必须人工复核的 4 类边界单。" />
+  <meta property="og:url" content="https://808008080.xyz/a/wechat-auto-stats-setup-guide" />
+  <meta property="og:image" content="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" />
+  <style>
+    :root {
+      --brand: #2E6FD1;
+      --brand-hover: #255DB8;
+      --brand-soft: rgba(46, 111, 209, 0.08);
+      --red: #C94A4A;
+      --green: #2E8B57;
+      --ink-1: #141820;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --line: rgba(15, 38, 80, 0.09);
+      --glass: rgba(255, 255, 255, 0.84);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink-1);
+      background:
+        radial-gradient(1080px 440px at 50% -90px, rgba(107, 155, 224, 0.18), transparent 66%),
+        linear-gradient(180deg, #FAFBFD 0%, #F3F6FB 100%);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -16px rgba(15, 45, 98, 0.16), 0 0 0 1px var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 760;
+      font-size: 14.5px;
+      color: var(--ink-1);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 24px; height: 24px; border-radius: 50%; }
+    .top-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .top-link:hover { background: var(--brand-soft); color: var(--brand); }
+    .top-cta {
+      font-size: 12.8px;
+      font-weight: 680;
+      color: #FFF;
+      background: var(--brand);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .top-cta:hover { background: var(--brand-hover); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 72px; }
+    .hero {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 42px -24px rgba(15, 45, 98, 0.12);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+    }
+    .sub { margin: 0 0 22px; color: var(--ink-2); font-size: 15px; max-width: 74ch; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.8px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #3879DC 0%, var(--brand) 100%);
+      color: #FFF;
+      box-shadow: 0 8px 20px -8px rgba(46, 111, 209, 0.42);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-sec {
+      background: #F5F8FC;
+      color: var(--brand-hover);
+      border: 1px solid rgba(46, 111, 209, 0.22);
+    }
+    .btn-sec:hover { background: rgba(46, 111, 209, 0.10); }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 860px) { .shots-grid { grid-template-columns: 1fr; } }
+    .shot-card {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-cap { padding: 12px 15px; }
+    .shot-cap strong { display: block; font-size: 14px; color: var(--ink-1); margin-bottom: 3px; }
+    .shot-cap span { font-size: 12.8px; color: var(--ink-3); display: block; }
+    .card {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px -22px rgba(15, 45, 98, 0.10);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .grid-2 .card { margin-top: 0; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .hint { font-size: 12.5px; color: var(--ink-3); }
+    .table-scroll { overflow-x: auto; }
+    table, .glass-table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--ink-3); font-weight: 650; font-size: 12.5px; }
+    .nowrap { white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; color: var(--ink-2); }
+    .benming {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 27px;
+      height: 23px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.3px;
+      font-weight: 700;
+      color: #FFF;
+      margin: 2px 3px 2px 0;
+    }
+    .w-red { background: var(--red); }
+    .w-blue { background: var(--brand); }
+    .w-green { background: var(--green); }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:focus { outline: none; }
+    .copy-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(46, 111, 209, 0.22); border-color: var(--brand); }
+    .copy-btn:hover { border-color: rgba(46, 111, 209, 0.35); color: var(--brand); background: #F1F5FB; }
+    .copy-btn.is-ok { background: rgba(46, 139, 87, 0.12); color: var(--green); border-color: rgba(46, 139, 87, 0.3); }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+      margin-top: 14px;
+    }
+    .link-box {
+      display: block;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .link-box:hover {
+      background: #FFFFFF;
+      border-color: rgba(46, 111, 209, 0.34);
+      transform: translateY(-1px);
+    }
+    .link-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .link-box strong { display: block; color: var(--brand-hover); margin-bottom: 5px; font-size: 14.8px; line-height: 1.38; }
+    .link-box span { font-size: 13px; color: var(--ink-3); display: block; line-height: 1.55; }
+    .prose h2 { margin: 26px 0 10px; font-size: 1.22rem; }
+    .prose h3 { margin: 18px 0 8px; font-size: 1.04rem; }
+    .prose p, .prose li { color: var(--ink-2); font-size: 15px; }
+    .prose img { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin: 12px 0; }
+    .prose a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+    .prose a:hover { text-decoration: underline; }
+    .tldr-box {
+      margin: 16px 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #F4F8FE;
+      border-left: 3.5px solid var(--brand);
+      color: var(--ink-1);
+      font-size: 14.5px;
+    }
+    footer { margin-top: 32px; font-size: 12.8px; color: var(--ink-3); text-align: center; }
+    footer a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://bryanvalenzuelavsab.github.io/">
+        <img src="https://img.808008080.xyz/app-icon.png" alt="速录宝" width="24" height="24" />
+        <span>速录宝 · 六合彩录单与统计开放手册</span>
+      </a>
+      <nav class="top-links" aria-label="快捷导航">
+        <a class="top-link" href="https://bryanvalenzuelavsab.github.io/">← 手册首页</a>
+        <a class="top-link" href="https://808008080.xyz/tools/picker?utm_source=github" rel="noopener">在线挑码助手</a>
+        <a class="top-link" href="https://808008080.xyz/products?utm_source=github" rel="noopener">Win / 安卓方案</a>
+        <a class="top-cta" href="https://808008080.xyz/a/wechat-auto-stats-setup-guide?utm_source=github" rel="noopener">在速录宝官网阅读 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card" style="margin-top:8px;padding:30px 32px;">
+      <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
+      <h1>微信自动收单防漏单、撤回单排障与手动双击双保险配置 SOP</h1>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
+        原文规范地址：<a href="https://808008080.xyz/a/wechat-auto-stats-setup-guide?utm_source=github" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/wechat-auto-stats-setup-guide</a>
+        &nbsp;｜&nbsp;
+        <a href="https://808008080.xyz/zh-hant/a/wechat-auto-stats-setup-guide?utm_source=github" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
+      </div>
+      <div class="tldr-box"><strong>核心要点：</strong>微信自动收单真正容易出事故的，集中在 21:25–21:35 的撤回重发单、无前缀跨区混发单、拆成两句话发的半句追补单，以及客户端意外断连。本手册按「封盘前白名单与截单配置 → 运行中四栏日志与回执闭环 → 双击/剪贴板零中断兜底 → 必须人工复核的 4 条红线」给出可直接照搬的作业 SOP。</div>
+      <img src="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" alt="速录宝 Windows 电脑版微信自动收单入表与开奖整行标红实机界面" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      
+      <div class="prose"><h2 id="一先说真话微信自动收单最常出事故的-4-种高压场景">一、先说真话：微信自动收单最常出事故的 4 种高压场景</h2>
+<p>正常时段发一句规整的 <code>新 08 16 各100</code>，任何自动收单程序都不会出错。实战中真正引发开奖后对账扯皮的，几乎全集中在 <strong>21:25–21:35 封盘最后 10 分钟</strong>砸进来的 4 类边界消息：</p>
+<ol><li><strong>撤回重发单</strong>：对方 21:27 发 <code>新 龙羊各200</code>，入表并回执后 40 秒撤回又发 <code>新 龙羊各100</code>。如果操作员没盯着撤回告警，账本里就会凭空多出 200 元作废单。</li><li><strong>无前缀跨区单</strong>：一位平时默认报香港的熟客，周三晚上（香港不开奖、只有新澳和老澳开奖）随手发了一句 <code>五不中 08 19 27 33 49 300</code>，没写「新」也没写「老」。若未开启开奖日/默认区域校验，系统按旧默认值归进香港，当晚对账必乱。</li><li><strong>拆成两句的半句追补单</strong>：第 1 条消息发 <code>三连肖 马蛇拖其它10个肖</code>，隔了 5 秒第 2 条才补 <code>各50</code>。单看第一条缺金额、单看第二条缺号码，<strong>任何程序都不应该替你瞎猜上下文</strong>。</li><li><strong>群聊闲聊误触发或突发断连</strong>：群里大家讨论「昨晚 49 号开得真偏，差点 500 没中」，如果把整个大群无过滤全接入，不仅刷屏警告，还可能误回尴尬消息；另若电脑休眠锁屏或微信意外重启，未及时发现断连就会直接漏收。</li></ol>
+<p>下面按作业先后顺序，拆出一套经得起高峰期检验的防漏单配置 SOP。</p>
+<h2 id="二阶段一收单前-5-分钟必做的-4-项前置配置">二、阶段一：收单前 5 分钟必做的 4 项前置配置</h2>
+<h3 id="严格按白名单好友-指定群勾选监控拒绝全量通收">1. 严格按「白名单好友 / 指定群」勾选监控，拒绝全量通收</h3>
+<p>在 <a href="https://808008080.xyz/p/sulubao-win?utm_source=github" target="_blank" rel="noopener noreferrer">速录宝 Windows 电脑版</a>「自动」模块连接最新版桌面微信后（<strong>无需降级旧版微信</strong>）：</p>
+<ul><li>只勾选实际需要收单的指定好友与收单群，屏蔽无关生活群与通知群；</li><li>在「申报人档案」中提前做好<strong>微信昵称 / 备注名 → 申报人映射</strong>，并绑定各自独立的默认区域与退水(FS)比例。这样哪怕同一位客户在两个群里用不同群昵称发单，开奖后也能自动合并归户到同一份逐人对账单里。</li></ul>
+<h3 id="三区独立定时截单锁死新澳-2132-与老澳-2135-的-3-分钟雷区">2. 三区独立定时截单（锁死新澳 21:32 与老澳 21:35 的 3 分钟雷区）</h3>
+<p>香港（周二/四/六 21:30）、新澳门（每日 21:32）与老澳门（每日 21:35）开奖时间错开，最忌人工看着表手动点停：</p>
+<ul><li>分别给三个区域设定独立自动截单时间（实战建议：<strong>香港 21:27、新澳门 21:29、老澳门 21:32</strong>，留出 3 分钟专用于清扫「警告/错误」栏里的异常单）；</li><li>到点后软件只封停对应区域的自动入表并自动回复礼貌截单提示，<strong>另外两个未到点的区域照常收单互不干扰</strong>。</li></ul>
+<h3 id="开启带注数-总额的明确回执当场锁死双方口径">3. 开启「带注数 + 总额」的明确回执，当场锁死双方口径</h3>
+<p>自动回复不要只回冷冰冰的两个字「收到」——务必把回执模板配成<strong>「已录：[区域] [玩法] 共 X 注，总额 Y」</strong>。只要对方看到你回的注数和金额与他自己心里算的一样，开奖后基本零争议；一旦他发现少了个号或金额多打了个零，会在封盘前主动喊停修改。</p>
+<h3 id="关闭-windows-自动睡眠与锁屏休眠">4. 关闭 Windows 自动睡眠与锁屏休眠</h3>
+<p>很多所谓的「软件莫名其妙断连」，80% 是因为电脑设置成了 15 分钟无操作自动睡眠或关闭网卡省电。开奖日固定收单的电脑，务必在 Windows 电源选项中把「睡眠」设为「从不」，并取消网卡「允许计算机关闭此设备以节约电源」。</p>
+<p><img src="https://img.808008080.xyz/media/img-8635d733923e0e61d1ca.webp" alt="速录宝独立高速录单窗口与全局快捷键说明" loading="lazy" decoding="async" class="md-img" /></p>
+<h2 id="三阶段二收单进行中的四栏日志盯盘法与撤回单处理">三、阶段二：收单进行中的「四栏日志盯盘法」与撤回单处理</h2>
+<p>开启自动收单后，你的眼睛不要盯着微信聊天窗口来回滚屏（消息一多必看花），而是固定盯住软件右侧的 <strong>4 个状态分栏</strong>：</p>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>日志分栏</th><th>代表含义</th><th>操作员动作规范</th></tr></thead><tbody><tr><td><strong>已录入</strong></td><td>语法清晰、区域明确、注数金额无歧义，已自动落表并回复回执</td><td>无需干预，仅在空闲时快速扫一眼大额单即可</td></tr><tr><td><strong>警告</strong></td><td>存在撤回事件、跨区无前缀疑似错区、超单码上限提示或非标准缩写</td><td><strong>必须逐条点开人工确认</strong>，核对无误再保留或修改</td></tr><tr><td><strong>错误</strong></td><td>缺金额、号码超 49 范围、半句追补单、不完整拖式写法</td><td><strong>绝未入表</strong>！立刻回微信与对方核实，或切手动窗口合并补录</td></tr><tr><td><strong>已跳过</strong></td><td>明显闲聊、表情包、红包、已截单后的超期消息</td><td>封盘前最后 2 分钟快速过一眼，确认没有把奇葩缩写误判为闲聊</td></tr></tbody></table></div>
+<p><strong>撤回单标准处理动作（30 秒内闭环）</strong>：</p>
+<ol><li>软件捕获微信撤回提醒并在警告栏高亮原已入表记录；</li><li>立刻对照原单原文与客户新发的消息（若对方撤回后超过 1 分钟没补发，主动问一句「刚才撤回那笔还算不算」）；</li><li>确认作废则在订单总表删除/作废原单，重新录入新单并补发新回执——绝不留着两条记录靠脑子记「第一条不算」。</li></ol>
+<h2 id="四阶段三零中断双保险不连微信照样飞快的-4-路手动录单">四、阶段三：零中断双保险——不连微信照样飞快的 4 路手动录单</h2>
+<p>即便平时主力靠微信自动收单，也强烈建议提前练熟独立「录单」窗口。无论是微信刚升级协议需要等待小版本适配的空窗期，还是客户发来跨平台聊天（Telegram / 短信 / 纸条照片 / 语音），下面 4 路手动入口可以做到<strong>零停摆无缝接管</strong>：</p>
+<ol><li><strong>鼠标双击「监听」</strong>：勾选录单窗口的「监听」开关，鼠标切到聊天框对着报单文字双击，原文直接跳进解析框展开明细，核对总额一致按快捷键入表；</li><li><strong>剪贴板自动「复制」</strong>：勾选「复制」开关，批量选中多段报单按 <code>Ctrl+C</code> 即可自动抓取并拆行，配合「统符」「合并行」按钮一键洗掉杂乱顿号与换行；</li><li><strong>手写纸单图片识别（OCR）与语音输入</strong>：收到纸条拍照直接截主体区域导入 OCR，先核对总注数与纸单手写总额是否一致，再一键入表；长语音或对着纸底单录入时可直接语音输入并用「朗读」播报复核；</li><li><strong>外出临时补位</strong>：人不在电脑前时，用 <a href="https://808008080.xyz/p/sulubao-apk?utm_source=github" target="_blank" rel="noopener noreferrer">安卓 APK 手机版</a> 同源拆单记账，回电脑前导出文件汇总入总表（详见 <a href="https://808008080.xyz/a/sulubao-windows-vs-android-apk?utm_source=github" target="_blank" rel="noopener noreferrer">双端分工与文件流转说明</a>）。</li></ol>
+<h2 id="五绝不能全权交给机器的-4-条人工复核红线">五、绝不能全权交给机器的 4 条人工复核红线</h2>
+<p>把话说透：再强的解析程序也是辅助工具，不是替你承担财务风险的替罪羊。遇到下面 4 类情况，<strong>必须人工介入二次确认</strong>：</p>
+<ol><li><strong>拆分成多条的上下文追补单</strong>（前一条写号码、后一条补金额，或者说「跟刚才那单一样再来一份」）；</li><li><strong>带有涂改痕迹的手写纸条照片</strong>（OCR 极易把划掉的数字重新识别进去，或者把潦草的 <code>13</code> 认成 <code>18</code>，必须以「软件展开总额 == 纸单手写总额」作为硬校验）；</li><li><strong>同音错别字导致玩法歧义</strong>（例如把「连尾」打成「连位」、「不含特」漏打成「含特」）；</li><li><strong>封盘前 60 秒内的连续撤回与临时改额</strong>（时间极紧时，直接切手动删旧录新并截图对账，避免自动回执延迟造成双方时间差误会）。</li></ol>
+<h2 id="六常见断连与异常快速排障表">六、常见断连与异常快速排障表</h2>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>故障现象</th><th>最常见根因</th><th>1 分钟排查动作</th></tr></thead><tbody><tr><td>点击连接微信无反应或提示未检测到进程</td><td>微信未登录、或多开微信未选定目标实例、或杀软拦截组件</td><td>确认微信已正常登录主界面；把软件目录加入系统白名单后以管理员权限重启</td></tr><tr><td>自动收单突然停收新消息</td><td>电脑进入休眠锁屏、微信后台静默更新重启、或到达了某区自动截单时间</td><td>先检查右上角是否已触发区域定时截单；若微信刚自动升级，先开「双击监听/剪贴板复制」无缝顶上，同时到官方群 <code>@lhczhld</code> 查看最新适配更新</td></tr><tr><td>某位客户的单老被归到错误区域</td><td>报单未写区域前缀，且申报人档案里的默认区域设错</td><td>在申报人档案修改该客户默认区域，并提醒客户混报三区时按 <a href="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences?utm_source=github" target="_blank" rel="noopener noreferrer">港/新澳/老澳前缀规范</a> 标注「港/新/老」</td></tr><tr><td>特殊方言缩写总掉进「错误」栏</td><td>各地土话差异（如本地特有别名或怪异分隔符）</td><td>在软件「替换设置」中添加一条自定义映射规则（将方言词自动替换为标准写法），保存后永久生效</td></tr></tbody></table></div>
+<p>建议每周花 2 分钟核查一次 <a href="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences?utm_source=github" target="_blank" rel="noopener noreferrer">三区开奖差异与防串期流程</a>，把自动收单、定时截单与开奖标红串成固定肌肉记忆。</p></div>
+      <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
+          <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
+          <div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：连微信自动收单必须要卸掉新版微信、安装老版本吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不需要。速录宝 Windows 10/11 电脑版直接适配最新版桌面微信，无需降级客户端；同时万一遇到微信突发大版本更新的极短适配窗口，随时可无缝切换独立窗口的双击监听与剪贴板复制录单，收单完全不中断。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：同一个群里既有日常闲聊又有报单，开启自动收单会乱回复吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不会盲目乱回。系统会先把明显的日常闲话、表情包和无关内容归入「已跳过」栏；只有符合玩法语义且注数金额明确的报单才会入表并回发确认回执，拿不准的模糊写法会停在「警告/错误」栏等你人工确认。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：安卓手机版也能连接手机微信自动收单吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不能。仅 Windows 10/11 电脑版支持连接桌面微信自动收单回复；安卓 APK 手机版定位为外出随身高速手动录单（剪贴板粘贴、图片 OCR、语音输入）与核对账本，不连接手机微信。</div>
+                </div>
+        </section>
+
+      <div style="margin-top:28px;padding:18px 20px;border-radius:16px;background:#F5F8FC;border:1px solid rgba(46,111,209,0.2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong style="display:block;font-size:15px;color:var(--ink-1);">下载速录宝完整客户端，拿日常真实报单免费体验</strong>
+          <span style="font-size:13px;color:var(--ink-3);">支持 Win10/11 连最新版微信自动收单、独立窗口双击手动录单与安卓 APK 随身统计。</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-sec" href="https://808008080.xyz/samples?utm_source=github" rel="noopener">36 条口语拆单样例</a>
+          <a class="btn btn-primary" href="https://808008080.xyz/products?utm_source=github" rel="noopener">前往速录宝官网下载中心 →</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      本文档同步自 <a href="https://808008080.xyz/?utm_source=github" rel="noopener">速录宝官网 (808008080.xyz)</a> · <a href="https://bryanvalenzuelavsab.github.io/">返回开放手册目录</a>
+    </footer>
+  </main>
+</body>
+</html>
