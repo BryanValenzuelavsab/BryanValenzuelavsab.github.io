@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>微信自动收单防漏单、撤回单处理与手动双击双保险配置手册</title>
-  <meta name="description" content="面向 21:25–21:35 截单前真实高压场景：完整梳理 Win10/11 连最新版微信自动收单的白名单监控、三区定时封盘、撤回单与断连排障、双击监听双保险，以及必须人工复核的 4 类边界单。" />
+  <title>微信自动收单防漏单设置指南：监控管理、申报人档案与手动录单 — 速录宝</title>
+  <meta name="description" content="按一晚收单时间线拆解速录宝 Windows 电脑版连最新版微信自动收单的关键配置：监控管理、申报人档案与群成员映射、港/新澳/老澳三区定时截单、撤回处理，以及独立录单窗口双击监听技巧。" />
   <link rel="canonical" href="https://808008080.xyz/a/wechat-auto-stats-setup-guide" />
   <link rel="icon" type="image/png" href="https://img.808008080.xyz/app-icon.png" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="微信自动收单防漏单、撤回单排障与手动双击双保险配置 SOP" />
-  <meta property="og:description" content="面向 21:25–21:35 截单前真实高压场景：完整梳理 Win10/11 连最新版微信自动收单的白名单监控、三区定时封盘、撤回单与断连排障、双击监听双保险，以及必须人工复核的 4 类边界单。" />
+  <meta property="og:title" content="微信自动收单怎么设才稳？从开收前准备到截单前救场的实用写法" />
+  <meta property="og:description" content="按一晚收单时间线拆解速录宝 Windows 电脑版连最新版微信自动收单的关键配置：监控管理、申报人档案与群成员映射、港/新澳/老澳三区定时截单、撤回处理，以及独立录单窗口双击监听技巧。" />
   <meta property="og:url" content="https://808008080.xyz/a/wechat-auto-stats-setup-guide" />
-  <meta property="og:image" content="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" />
+  <meta property="og:image" content="https://img.808008080.xyz/media/img-3f210dec35d4d3d0adb6.webp" />
   <style>
     :root {
       --brand: #2E6FD1;
@@ -311,56 +311,48 @@
   <main class="wrap">
     <article class="card" style="margin-top:8px;padding:30px 32px;">
       <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
-      <h1>微信自动收单防漏单、撤回单排障与手动双击双保险配置 SOP</h1>
+      <h1>微信自动收单怎么设才稳？从开收前准备到截单前救场的实用写法</h1>
       <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
         原文规范地址：<a href="https://808008080.xyz/a/wechat-auto-stats-setup-guide" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/wechat-auto-stats-setup-guide</a>
         &nbsp;｜&nbsp;
         <a href="https://808008080.xyz/zh-hant/a/wechat-auto-stats-setup-guide" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
       </div>
-      <div class="tldr-box"><strong>核心要点：</strong>微信自动收单真正容易出事故的，集中在 21:25–21:35 的撤回重发单、无前缀跨区混发单、拆成两句话发的半句追补单，以及客户端意外断连。本手册按「封盘前白名单与截单配置 → 运行中四栏日志与回执闭环 → 双击/剪贴板零中断兜底 → 必须人工复核的 4 条红线」给出可直接照搬的作业 SOP。</div>
-      <img src="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" alt="速录宝 Windows 电脑版微信自动收单入表与开奖整行标红实机界面" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      <div class="tldr-box"><strong>核心要点：</strong>顺着一晚收单的真实时间线，讲清速录宝 Windows 电脑版「自动」模块的监控管理、申报人档案、三区定时截单，以及突发图片和撤回单时怎么用独立「录单」窗口稳住账目。</div>
+      <img src="https://img.808008080.xyz/media/img-3f210dec35d4d3d0adb6.webp" alt="速录宝 Windows 电脑版「自动」模块：监控管理、申报人档案与右侧实时消息日志界面" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
       
-      <div class="prose"><h2 id="一先说真话微信自动收单最常出事故的-4-种高压场景">一、先说真话：微信自动收单最常出事故的 4 种高压场景</h2>
-<p>正常时段发一句规整的 <code>新 08 16 各100</code>，任何自动收单程序都不会出错。实战中真正引发开奖后对账扯皮的，几乎全集中在 <strong>21:25–21:35 封盘最后 10 分钟</strong>砸进来的 4 类边界消息：</p>
-<ol><li><strong>撤回重发单</strong>：对方 21:27 发 <code>新 龙羊各200</code>，入表并回执后 40 秒撤回又发 <code>新 龙羊各100</code>。如果操作员没盯着撤回告警，账本里就会凭空多出 200 元作废单。</li><li><strong>无前缀跨区单</strong>：一位平时默认报香港的熟客，周三晚上（香港不开奖、只有新澳和老澳开奖）随手发了一句 <code>五不中 08 19 27 33 49 300</code>，没写「新」也没写「老」。若未开启开奖日/默认区域校验，系统按旧默认值归进香港，当晚对账必乱。</li><li><strong>拆成两句的半句追补单</strong>：第 1 条消息发 <code>三连肖 马蛇拖其它10个肖</code>，隔了 5 秒第 2 条才补 <code>各50</code>。单看第一条缺金额、单看第二条缺号码，<strong>任何程序都不应该替你瞎猜上下文</strong>。</li><li><strong>群聊闲聊误触发或突发断连</strong>：群里大家讨论「昨晚 49 号开得真偏，差点 500 没中」，如果把整个大群无过滤全接入，不仅刷屏警告，还可能误回尴尬消息；另若电脑休眠锁屏或微信意外重启，未及时发现断连就会直接漏收。</li></ol>
-<p>下面按作业先后顺序，拆出一套经得起高峰期检验的防漏单配置 SOP。</p>
-<h2 id="二阶段一收单前-5-分钟必做的-4-项前置配置">二、阶段一：收单前 5 分钟必做的 4 项前置配置</h2>
-<h3 id="严格按白名单好友-指定群勾选监控拒绝全量通收">1. 严格按「白名单好友 / 指定群」勾选监控，拒绝全量通收</h3>
-<p>在 <a href="https://808008080.xyz/p/sulubao-win" target="_blank" rel="noopener noreferrer">速录宝 Windows 电脑版</a>「自动」模块连接最新版桌面微信后（<strong>无需降级旧版微信</strong>）：</p>
-<ul><li>只勾选实际需要收单的指定好友与收单群，屏蔽无关生活群与通知群；</li><li>在「申报人档案」中提前做好<strong>微信昵称 / 备注名 → 申报人映射</strong>，并绑定各自独立的默认区域与退水(FS)比例。这样哪怕同一位客户在两个群里用不同群昵称发单，开奖后也能自动合并归户到同一份逐人对账单里。</li></ul>
-<h3 id="三区独立定时截单锁死新澳-2132-与老澳-2135-的-3-分钟雷区">2. 三区独立定时截单（锁死新澳 21:32 与老澳 21:35 的 3 分钟雷区）</h3>
-<p>香港（周二/四/六 21:30）、新澳门（每日 21:32）与老澳门（每日 21:35）开奖时间错开，最忌人工看着表手动点停：</p>
-<ul><li>分别给三个区域设定独立自动截单时间（实战建议：<strong>香港 21:27、新澳门 21:29、老澳门 21:32</strong>，留出 3 分钟专用于清扫「警告/错误」栏里的异常单）；</li><li>到点后软件只封停对应区域的自动入表并自动回复礼貌截单提示，<strong>另外两个未到点的区域照常收单互不干扰</strong>。</li></ul>
-<h3 id="开启带注数-总额的明确回执当场锁死双方口径">3. 开启「带注数 + 总额」的明确回执，当场锁死双方口径</h3>
-<p>自动回复不要只回冷冰冰的两个字「收到」——务必把回执模板配成<strong>「已录：[区域] [玩法] 共 X 注，总额 Y」</strong>。只要对方看到你回的注数和金额与他自己心里算的一样，开奖后基本零争议；一旦他发现少了个号或金额多打了个零，会在封盘前主动喊停修改。</p>
-<h3 id="关闭-windows-自动睡眠与锁屏休眠">4. 关闭 Windows 自动睡眠与锁屏休眠</h3>
-<p>很多所谓的「软件莫名其妙断连」，80% 是因为电脑设置成了 15 分钟无操作自动睡眠或关闭网卡省电。开奖日固定收单的电脑，务必在 Windows 电源选项中把「睡眠」设为「从不」，并取消网卡「允许计算机关闭此设备以节约电源」。</p>
-<p><img src="https://img.808008080.xyz/media/img-8635d733923e0e61d1ca.webp" alt="速录宝独立高速录单窗口与全局快捷键说明" loading="lazy" decoding="async" class="md-img" /></p>
-<h2 id="三阶段二收单进行中的四栏日志盯盘法与撤回单处理">三、阶段二：收单进行中的「四栏日志盯盘法」与撤回单处理</h2>
-<p>开启自动收单后，你的眼睛不要盯着微信聊天窗口来回滚屏（消息一多必看花），而是固定盯住软件右侧的 <strong>4 个状态分栏</strong>：</p>
-<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>日志分栏</th><th>代表含义</th><th>操作员动作规范</th></tr></thead><tbody><tr><td><strong>已录入</strong></td><td>语法清晰、区域明确、注数金额无歧义，已自动落表并回复回执</td><td>无需干预，仅在空闲时快速扫一眼大额单即可</td></tr><tr><td><strong>警告</strong></td><td>存在撤回事件、跨区无前缀疑似错区、超单码上限提示或非标准缩写</td><td><strong>必须逐条点开人工确认</strong>，核对无误再保留或修改</td></tr><tr><td><strong>错误</strong></td><td>缺金额、号码超 49 范围、半句追补单、不完整拖式写法</td><td><strong>绝未入表</strong>！立刻回微信与对方核实，或切手动窗口合并补录</td></tr><tr><td><strong>已跳过</strong></td><td>明显闲聊、表情包、红包、已截单后的超期消息</td><td>封盘前最后 2 分钟快速过一眼，确认没有把奇葩缩写误判为闲聊</td></tr></tbody></table></div>
-<p><strong>撤回单标准处理动作（30 秒内闭环）</strong>：</p>
-<ol><li>软件捕获微信撤回提醒并在警告栏高亮原已入表记录；</li><li>立刻对照原单原文与客户新发的消息（若对方撤回后超过 1 分钟没补发，主动问一句「刚才撤回那笔还算不算」）；</li><li>确认作废则在订单总表删除/作废原单，重新录入新单并补发新回执——绝不留着两条记录靠脑子记「第一条不算」。</li></ol>
-<h2 id="四阶段三零中断双保险不连微信照样飞快的-4-路手动录单">四、阶段三：零中断双保险——不连微信照样飞快的 4 路手动录单</h2>
-<p>即便平时主力靠微信自动收单，也强烈建议提前练熟独立「录单」窗口。无论是微信刚升级协议需要等待小版本适配的空窗期，还是客户发来跨平台聊天（Telegram / 短信 / 纸条照片 / 语音），下面 4 路手动入口可以做到<strong>零停摆无缝接管</strong>：</p>
-<ol><li><strong>鼠标双击「监听」</strong>：勾选录单窗口的「监听」开关，鼠标切到聊天框对着报单文字双击，原文直接跳进解析框展开明细，核对总额一致按快捷键入表；</li><li><strong>剪贴板自动「复制」</strong>：勾选「复制」开关，批量选中多段报单按 <code>Ctrl+C</code> 即可自动抓取并拆行，配合「统符」「合并行」按钮一键洗掉杂乱顿号与换行；</li><li><strong>手写纸单图片识别（OCR）与语音输入</strong>：收到纸条拍照直接截主体区域导入 OCR，先核对总注数与纸单手写总额是否一致，再一键入表；长语音或对着纸底单录入时可直接语音输入并用「朗读」播报复核；</li><li><strong>外出临时补位</strong>：人不在电脑前时，用 <a href="https://808008080.xyz/p/sulubao-apk" target="_blank" rel="noopener noreferrer">安卓 APK 手机版</a> 同源拆单记账，回电脑前导出文件汇总入总表（详见 <a href="https://808008080.xyz/a/sulubao-windows-vs-android-apk" target="_blank" rel="noopener noreferrer">双端分工与文件流转说明</a>）。</li></ol>
-<h2 id="五绝不能全权交给机器的-4-条人工复核红线">五、绝不能全权交给机器的 4 条人工复核红线</h2>
-<p>把话说透：再强的解析程序也是辅助工具，不是替你承担财务风险的替罪羊。遇到下面 4 类情况，<strong>必须人工介入二次确认</strong>：</p>
-<ol><li><strong>拆分成多条的上下文追补单</strong>（前一条写号码、后一条补金额，或者说「跟刚才那单一样再来一份」）；</li><li><strong>带有涂改痕迹的手写纸条照片</strong>（OCR 极易把划掉的数字重新识别进去，或者把潦草的 <code>13</code> 认成 <code>18</code>，必须以「软件展开总额 == 纸单手写总额」作为硬校验）；</li><li><strong>同音错别字导致玩法歧义</strong>（例如把「连尾」打成「连位」、「不含特」漏打成「含特」）；</li><li><strong>封盘前 60 秒内的连续撤回与临时改额</strong>（时间极紧时，直接切手动删旧录新并截图对账，避免自动回执延迟造成双方时间差误会）。</li></ol>
-<h2 id="六常见断连与异常快速排障表">六、常见断连与异常快速排障表</h2>
-<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>故障现象</th><th>最常见根因</th><th>1 分钟排查动作</th></tr></thead><tbody><tr><td>点击连接微信无反应或提示未检测到进程</td><td>微信未登录、或多开微信未选定目标实例、或杀软拦截组件</td><td>确认微信已正常登录主界面；把软件目录加入系统白名单后以管理员权限重启</td></tr><tr><td>自动收单突然停收新消息</td><td>电脑进入休眠锁屏、微信后台静默更新重启、或到达了某区自动截单时间</td><td>先检查右上角是否已触发区域定时截单；若微信刚自动升级，先开「双击监听/剪贴板复制」无缝顶上，同时到官方群 <code>@lhczhld</code> 查看最新适配更新</td></tr><tr><td>某位客户的单老被归到错误区域</td><td>报单未写区域前缀，且申报人档案里的默认区域设错</td><td>在申报人档案修改该客户默认区域，并提醒客户混报三区时按 <a href="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences" target="_blank" rel="noopener noreferrer">港/新澳/老澳前缀规范</a> 标注「港/新/老」</td></tr><tr><td>特殊方言缩写总掉进「错误」栏</td><td>各地土话差异（如本地特有别名或怪异分隔符）</td><td>在软件「替换设置」中添加一条自定义映射规则（将方言词自动替换为标准写法），保存后永久生效</td></tr></tbody></table></div>
-<p>建议每周花 2 分钟核查一次 <a href="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences" target="_blank" rel="noopener noreferrer">三区开奖差异与防串期流程</a>，把自动收单、定时截单与开奖标红串成固定肌肉记忆。</p></div>
+      <div class="prose"><p>晚上八点多慢悠悠收几笔单，用记事本都不会乱。真正让人后背发凉的，永远是 <strong>21:25 到 21:35 这十分钟</strong>。</p>
+<p>微信里几个群同时在闪。刚有一位申报人发完 <code>新 龙羊各200</code>，过了二十秒突然撤回改成 <code>各100</code>；另一头又甩过来一张拍在茶几上的歪斜纸条。香港 21:30 刚停，新澳 21:32 紧接着开，老澳 21:35 又要赶——要是中途电脑不小心自动息屏断连两分钟，开奖后对账少入一笔大单，那才叫有口说不清。</p>
+<p>想把这十分钟稳住，靠的不是眼睛瞪得够大，而是顺着<strong>「开收前设防 → 高峰盯日志 → 突发转手录 → 截单前复核」</strong>这条时间线，把速录宝 Windows 电脑版里几处最关键的地方提前扣死。</p>
+<h2 id="一开收前-3-分钟先堵住三个最隐蔽的漏洞">一、开收前 3 分钟，先堵住三个最隐蔽的漏洞</h2>
+<p>很多人装好软件第一晚就被对账折腾懵了。最常见的情况是：老王在 A 群叫「发财哥」，私聊备注是「王总」，到了 B 群又改叫「老王88」。如果不提前归到一起，开奖后「兑奖」页会把他的单劈成三份，光合并退水就能算到眼花。</p>
+<p>速录宝里把报单的人统称为 <strong>申报人</strong>。打开顶部 <strong>「自动」</strong> 模块后，先花两分钟在左侧 <strong>「申报人档案」</strong> 里建好每个人的名字和退水（FS）比例，再到 <strong>「群成员映射」</strong> 和 <strong>「昵称管理」</strong> 里把老王的几个马甲绑到同一个申报人名下。这一步做完，不管他在哪个群发单，账都会自动归进同一份报表。</p>
+<p>接着看 <strong>「监控管理」</strong>。千万别图省事把所有群聊全勾上——无关大群里有人随口聊一句「昨晚 49 号真偏，差点 500 没中」，不仅把日志刷得全是黄叹号，还可能误回尴尬消息。只勾选平时固定发单的好友和指定群，再配合 <strong>「触发规则」</strong>，收单界面立刻就干净了。</p>
+<p>第三个最容易忽略的漏洞，藏在三个区的开奖时间差里。香港常规 21:30、新澳门每天 21:32、老澳门每天 21:35——新澳和老澳之间只隔短短 3 分钟。在 <strong>「截单设置」</strong> 里把三区分别提前 2 到 3 分钟定好时间（比如香港 21:27、新澳 21:29、老澳 21:32），到点自动回复已截单，能省掉一大半过点扯皮。顺手再检查一下 Windows 系统的电源设置，把「自动睡眠」改成 <strong>「从不」</strong>——八成所谓「收着收着突然断连」，其实都是电脑十几分钟没动鼠标自己锁屏休眠了。</p>
+<h2 id="二高峰期别死盯微信只盯右侧实时消息日志">二、高峰期别死盯微信，只盯右侧「实时消息日志」</h2>
+<p>一过 21:15，微信聊天窗口上下乱跳，靠人眼去扫群聊根本看不过来。这时候把视线收回到「自动」页面右侧的 <strong>「实时消息日志」</strong> 就够了。</p>
+<p>日志顶部把所有进来的消息分成了几个状态标签。绿色的 <strong>「已录入」</strong> 代表拆解完毕、已经规规矩矩躺进「订单」表，平时不用管它；你真正只需要偶尔瞄两眼的，是 <strong>「警告」</strong> 和 <strong>「错误」</strong>。凡是写法太偏拆不出来、漏了金额、没写区域或者超过单码上限的单子，都会自动归进这两栏。看到异常也不用回微信里翻半天——日志支持<strong>双击直接复制原句</strong>，顺手粘进录单窗改一个字就能补入表。</p>
+<p>至于最让人头疼的<strong>撤回改单</strong>，重点留意 <strong>「警告 / 已取消」</strong> 提示。比如申报人刚发完 <code>新 龙羊各200</code>，入表回复完后又撤回重发 <code>各100</code>，切回「订单」表把作废那行删掉再留新单，就不会出现一笔单算两次的糊涂账。</p>
+<h2 id="三发照片拆两句微信刚更新三秒切到独立录单窗">三、发照片、拆两句、微信刚更新？三秒切到独立「录单」窗</h2>
+<p>写到这里，你可能会顺口问一句：自动收单设得再稳，碰到有人直接拍手写纸条、发语音，或者微信刚推大版本需要短暂适配时，难道只能干等吗？</p>
+<p>当然不用。速录宝顶部专门留了一个独立的 <strong>「录单」</strong> 窗口，就是为了在任何不连微信的场景下照样跑得飞快。</p>
+<p>具体用起来是一气呵成的几个动作：先点一下窗口右上角的 <strong>「置顶」</strong>，让它稳稳浮在微信聊天框上面，彻底省去窗口互相遮挡、来回切屏的麻烦；再勾上 <strong>「监听」</strong>。这下连 Ctrl+C 复制粘贴都省了——看到哪条自动没认出来的偏门单，鼠标直接在微信里<strong>双击</strong>那行字，文字自己就跳进录单窗拆出注数和总额。核一眼没问题，勾了 <strong>「快提」</strong> 直接回车提交，整套动作不到三秒。</p>
+<p>如果遇到手写纸单照片或方言语音，窗口里自带图片识别和语音输入；要是你们当地有固定的特殊简称反复出现，在 <strong>「解析选项」</strong> 或替换规则里添上一条，以后软件就一直能自动认。</p>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>临场状况</th><th>为什么会卡壳</th><th>对应处理动作</th></tr></thead><tbody><tr><td>同一申报人多群多昵称</td><td>没做归户，开奖后账单被劈成多份</td><td>在「申报人档案」配好 FS，并用「群成员映射 / 昵称管理」绑定</td></tr><tr><td>电脑挂着收单突然断连</td><td>Windows 超时自动锁屏或睡眠</td><td>系统电源睡眠改为「从不」，微信保持运行不挂起</td></tr><tr><td>申报人撤回重发改金额</td><td>旧单已入表，没及时清理</td><td>盯紧「实时消息日志」警告/取消记录，删旧留新</td></tr><tr><td>手写纸条、语音或微信刚升级</td><td>自动文本监控不覆盖非文字消息</td><td>开独立「录单」窗点「置顶」，用双击「监听」、图片识别或语音秒录</td></tr></tbody></table></div>
+<h2 id="四最后留一句实话四类模糊单永远人眼过一遍">四、最后留一句实话：四类模糊单，永远人眼过一遍</h2>
+<p>软件能替你扛掉 80% 到 90% 的机械拆单和算账，但截单前最后几十秒，有几种单子谁都不该让机器替你瞎猜：</p>
+<ul><li><strong>拆成两句话发的单</strong>：第一句只写了号码，隔几秒才补一句「各 50」，把两句合到一起确认总额再入表；</li><li><strong>周三、周五没写前缀的熟客单</strong>：这两天香港不开奖，平时默认报香港的申报人突然发一条不带前缀的单，到底归新澳还是老澳，花三秒问一句最稳；</li><li><strong>只写「同上期 / 照昨天来」的口头单</strong>：直接翻出上期原单确认金额再提交；</li><li><strong>字迹特别潦草的手写照片</strong>：图片识别完，顺手核一眼总注数和总金额再点「提交」。</li></ul>
+<p>把前面自动收单的防线扣死，再把这四类模糊单留给自己把最后一道关，晚上 21:35 开奖那一刻，账本才会真正让你心里有底。想提前看常见奇葩口语怎么拆，可以翻一翻站里的 <a href="https://808008080.xyz/samples" target="_blank" rel="noopener noreferrer">36 条口语拆单样例</a>；或者直接去官方 Telegram 群 <code>@lhczhld</code> 下完整 Windows 电脑版，拿平时真实单子在本机跑一遍就心里有数了。</p></div>
       <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
           <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
           <div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：连微信自动收单必须要卸掉新版微信、安装老版本吗？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">不需要。速录宝 Windows 10/11 电脑版直接适配最新版桌面微信，无需降级客户端；同时万一遇到微信突发大版本更新的极短适配窗口，随时可无缝切换独立窗口的双击监听与剪贴板复制录单，收单完全不中断。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：Windows 电脑版连微信需要把微信降级到旧版本吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不需要。速录宝 Windows 电脑版直接适配最新版桌面微信，正常更新使用即可；如果碰上微信刚发大版本需要短暂适配，切到独立「录单」窗口用双击监听或复制照样能飞快录单。</div>
                 </div><div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：同一个群里既有日常闲聊又有报单，开启自动收单会乱回复吗？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">不会盲目乱回。系统会先把明显的日常闲话、表情包和无关内容归入「已跳过」栏；只有符合玩法语义且注数金额明确的报单才会入表并回发确认回执，拿不准的模糊写法会停在「警告/错误」栏等你人工确认。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：独立「录单」窗口老被微信窗口盖住怎么解决？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">点开独立「录单」窗口右上角的「置顶」开关，录单框就会一直浮在微信前面，配合双击「监听」或「复制」不用来回切窗口。</div>
                 </div><div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：安卓手机版也能连接手机微信自动收单吗？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">不能。仅 Windows 10/11 电脑版支持连接桌面微信自动收单回复；安卓 APK 手机版定位为外出随身高速手动录单（剪贴板粘贴、图片 OCR、语音输入）与核对账本，不连接手机微信。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：同一个申报人在群里和私聊昵称不一样，兑奖时会算成两个人吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">在「自动」模块的「群成员映射」和「昵称管理」里把他的群昵称和私聊备注绑定到同一个「申报人档案」名下，开奖后「兑奖」页就会自动合并成一份退水账单。</div>
                 </div>
         </section>
 
