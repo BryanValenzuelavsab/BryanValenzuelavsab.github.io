@@ -1,7 +1,7 @@
 # 六合彩 49 码合数单双、头尾数、门段与 012 路完全图鉴（含 01 / 40 / 49 常见误区纠偏）
 
 > **核心要点**：网上流传的很多 49 码属性截图存在多处硬伤：错把 01 当质数、把 40 的合数当 0、漏算 5 门多出的 4 个码、把 49 号塞进常规合单统计。本文用严格数学定义给出合数、头尾、门段、012 路与质合的唯一准确分区，并逐一纠偏 01 / 40 / 49 三大高频误区。
-> **原文与完整交互演示**：[https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide](https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide?utm_source=github) ｜ [繁體中文版](https://808008080.xyz/zh-hant/a/mark6-49-numbers-hesum-tail-gate-012-guide?utm_source=github)
+> **原文与完整交互演示**：[https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide](https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide) ｜ [繁體中文版](https://808008080.xyz/zh-hant/a/mark6-49-numbers-hesum-tail-gate-012-guide)
 
 ## 核心维度对照表
 
@@ -65,9 +65,9 @@
 ## 三、在线一键检索与多维交集筛号
 
 上面所有 11 大类属性（生肖、波色半波、单双大小、合数 01–13、头尾、五门七段、012 路、质合、纳音五行、琴棋书画、四季、家野前后天地阴阳）全部由确定性数学引擎实时校验，没有任何人工手敲错表风险：
-- 查任意单个号码的完整身份证：直接打开本站免登录的 [49 个号码全属性检索总表](https://808008080.xyz/attributes?utm_source=github)；
-- 把合单、012 路、红蓝绿波、头尾数做多条件交集或杀码组合：直接打开 [在线挑码与杀码助手](https://808008080.xyz/tools/picker?utm_source=github)，点选条件秒出精确码单并支持一键带入 [复式计算器](https://808008080.xyz/tools/calculator?utm_source=github) 验算；
-- 如果日常需要批量识别含复杂合单/波色/尾数交集口语的聊天报单，[速录宝](https://808008080.xyz/products?utm_source=github) 客户端内置同样的全属性交集校验逻辑，彻底杜绝手工查错表导致的对账事故。
+- 查任意单个号码的完整身份证：直接打开本站免登录的 [49 个号码全属性检索总表](https://808008080.xyz/attributes)；
+- 把合单、012 路、红蓝绿波、头尾数做多条件交集或杀码组合：直接打开 [在线挑码与杀码助手](https://808008080.xyz/tools/picker)，点选条件秒出精确码单并支持一键带入 [复式计算器](https://808008080.xyz/tools/calculator) 验算；
+- 如果日常需要批量识别含复杂合单/波色/尾数交集口语的聊天报单，[速录宝](https://808008080.xyz/products) 客户端内置同样的全属性交集校验逻辑，彻底杜绝手工查错表导致的对账事故。
 
 ## 常见问题解答
 
@@ -86,6 +86,6 @@
 ---
 
 ### 相关在线工具与参考手册
-- [六合彩在线挑码助手（11类属性挑杀 / 文本频次 / 复式胆拖推演 / 49码速查表）](https://808008080.xyz/tools/picker?utm_source=github)
-- [香港 · 新澳门 · 老澳门 80+ 玩法规则与口语简写手册](https://808008080.xyz/playtypes?utm_source=github)
-- [Windows 电脑版与安卓手机版双端功能对比](https://808008080.xyz/products?utm_source=github)
+- [六合彩在线挑码助手（11类属性挑杀 / 文本频次 / 复式胆拖推演 / 49码速查表）](https://808008080.xyz/tools/picker)
+- [香港 · 新澳门 · 老澳门 80+ 玩法规则与口语简写手册](https://808008080.xyz/playtypes)
+- [Windows 电脑版与安卓手机版双端功能对比](https://808008080.xyz/products)
