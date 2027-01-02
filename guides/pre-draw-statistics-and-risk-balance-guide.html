@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>六合彩开奖前怎么看 49 码额度分布与单码上限测算？三区看板实操 SOP</title>
+  <meta name="description" content="聚焦开奖前 21:00–21:27 黄金核查窗口：详解如何把单码、生肖与波色报单叠加折算到 49 个单号上，用三区独立看板排查单码集中项，并用上限滑块在 60 秒内完成超限差额测算。" />
+  <link rel="canonical" href="https://808008080.xyz/a/pre-draw-statistics-and-risk-balance-guide" />
+  <link rel="icon" type="image/png" href="https://img.808008080.xyz/app-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="开奖前 49 码额度分布与单码上限测算 SOP：看板排行、滑块试算与三区集中项排查" />
+  <meta property="og:description" content="聚焦开奖前 21:00–21:27 黄金核查窗口：详解如何把单码、生肖与波色报单叠加折算到 49 个单号上，用三区独立看板排查单码集中项，并用上限滑块在 60 秒内完成超限差额测算。" />
+  <meta property="og:url" content="https://808008080.xyz/a/pre-draw-statistics-and-risk-balance-guide" />
+  <meta property="og:image" content="https://img.808008080.xyz/media/img-6fd7a9ddbfbc3517de44.webp" />
+  <style>
+    :root {
+      --brand: #2E6FD1;
+      --brand-hover: #255DB8;
+      --brand-soft: rgba(46, 111, 209, 0.08);
+      --red: #C94A4A;
+      --green: #2E8B57;
+      --ink-1: #141820;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --line: rgba(15, 38, 80, 0.09);
+      --glass: rgba(255, 255, 255, 0.84);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink-1);
+      background:
+        radial-gradient(1080px 440px at 50% -90px, rgba(107, 155, 224, 0.18), transparent 66%),
+        linear-gradient(180deg, #FAFBFD 0%, #F3F6FB 100%);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -16px rgba(15, 45, 98, 0.16), 0 0 0 1px var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 760;
+      font-size: 14.5px;
+      color: var(--ink-1);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 24px; height: 24px; border-radius: 50%; }
+    .top-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .top-link:hover { background: var(--brand-soft); color: var(--brand); }
+    .top-cta {
+      font-size: 12.8px;
+      font-weight: 680;
+      color: #FFF;
+      background: var(--brand);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .top-cta:hover { background: var(--brand-hover); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 72px; }
+    .hero {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 42px -24px rgba(15, 45, 98, 0.12);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+    }
+    .sub { margin: 0 0 22px; color: var(--ink-2); font-size: 15px; max-width: 74ch; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.8px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #3879DC 0%, var(--brand) 100%);
+      color: #FFF;
+      box-shadow: 0 8px 20px -8px rgba(46, 111, 209, 0.42);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-sec {
+      background: #F5F8FC;
+      color: var(--brand-hover);
+      border: 1px solid rgba(46, 111, 209, 0.22);
+    }
+    .btn-sec:hover { background: rgba(46, 111, 209, 0.10); }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 860px) { .shots-grid { grid-template-columns: 1fr; } }
+    .shot-card {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-cap { padding: 12px 15px; }
+    .shot-cap strong { display: block; font-size: 14px; color: var(--ink-1); margin-bottom: 3px; }
+    .shot-cap span { font-size: 12.8px; color: var(--ink-3); display: block; }
+    .card {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px -22px rgba(15, 45, 98, 0.10);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .grid-2 .card { margin-top: 0; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .hint { font-size: 12.5px; color: var(--ink-3); }
+    .table-scroll { overflow-x: auto; }
+    table, .glass-table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--ink-3); font-weight: 650; font-size: 12.5px; }
+    .nowrap { white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; color: var(--ink-2); }
+    .benming {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 27px;
+      height: 23px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.3px;
+      font-weight: 700;
+      color: #FFF;
+      margin: 2px 3px 2px 0;
+    }
+    .w-red { background: var(--red); }
+    .w-blue { background: var(--brand); }
+    .w-green { background: var(--green); }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:focus { outline: none; }
+    .copy-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(46, 111, 209, 0.22); border-color: var(--brand); }
+    .copy-btn:hover { border-color: rgba(46, 111, 209, 0.35); color: var(--brand); background: #F1F5FB; }
+    .copy-btn.is-ok { background: rgba(46, 139, 87, 0.12); color: var(--green); border-color: rgba(46, 139, 87, 0.3); }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+      margin-top: 14px;
+    }
+    .link-box {
+      display: block;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .link-box:hover {
+      background: #FFFFFF;
+      border-color: rgba(46, 111, 209, 0.34);
+      transform: translateY(-1px);
+    }
+    .link-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .link-box strong { display: block; color: var(--brand-hover); margin-bottom: 5px; font-size: 14.8px; line-height: 1.38; }
+    .link-box span { font-size: 13px; color: var(--ink-3); display: block; line-height: 1.55; }
+    .prose h2 { margin: 26px 0 10px; font-size: 1.22rem; }
+    .prose h3 { margin: 18px 0 8px; font-size: 1.04rem; }
+    .prose p, .prose li { color: var(--ink-2); font-size: 15px; }
+    .prose img { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin: 12px 0; }
+    .prose a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+    .prose a:hover { text-decoration: underline; }
+    .tldr-box {
+      margin: 16px 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #F4F8FE;
+      border-left: 3.5px solid var(--brand);
+      color: var(--ink-1);
+      font-size: 14.5px;
+    }
+    footer { margin-top: 32px; font-size: 12.8px; color: var(--ink-3); text-align: center; }
+    footer a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://bryanvalenzuelavsab.github.io/">
+        <img src="https://img.808008080.xyz/app-icon.png" alt="速录宝" width="24" height="24" />
+        <span>速录宝 · 六合彩录单与统计开放手册</span>
+      </a>
+      <nav class="top-links" aria-label="快捷导航">
+        <a class="top-link" href="https://bryanvalenzuelavsab.github.io/">← 手册首页</a>
+        <a class="top-link" href="https://808008080.xyz/tools/picker?utm_source=github" rel="noopener">在线挑码助手</a>
+        <a class="top-link" href="https://808008080.xyz/products?utm_source=github" rel="noopener">Win / 安卓方案</a>
+        <a class="top-cta" href="https://808008080.xyz/a/pre-draw-statistics-and-risk-balance-guide?utm_source=github" rel="noopener">在速录宝官网阅读 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card" style="margin-top:8px;padding:30px 32px;">
+      <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
+      <h1>开奖前 49 码额度分布与单码上限测算 SOP：看板排行、滑块试算与三区集中项排查</h1>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
+        原文规范地址：<a href="https://808008080.xyz/a/pre-draw-statistics-and-risk-balance-guide?utm_source=github" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/pre-draw-statistics-and-risk-balance-guide</a>
+        &nbsp;｜&nbsp;
+        <a href="https://808008080.xyz/zh-hant/a/pre-draw-statistics-and-risk-balance-guide?utm_source=github" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
+      </div>
+      <div class="tldr-box"><strong>核心要点：</strong>开奖前最容易看漏的风险不是单笔大额特码，而是多笔看似不大的特码、波色、半波和生肖报单叠加到同一个号码上形成隐性峰值。本手册拆解开奖前 21:00–21:27 的三步核查 SOP：分区域看 49 码汇总排行 → 用上限滑块测算单码峰值差额 → 横向核对平特一肖、特肖、平尾与连肖分布。</div>
+      <img src="https://img.808008080.xyz/media/img-6fd7a9ddbfbc3517de44.webp" alt="速录宝开奖前平特一肖、特肖、平尾与二至五连肖横向分布统计" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      
+      <div class="prose"><h2 id="一开奖前-90-的隐性峰值藏在多玩法叠加里">一、开奖前 90% 的隐性峰值，藏在「多玩法叠加」里</h2>
+<p>如果你只在订单列表里按「单笔金额从大到小」扫一眼，很容易产生一种错觉：今晚每笔单看着也就几百块，挺分散、没风险。</p>
+<p><strong>用一组具体数字算一遍，你就知道为什么必须看 49 码聚合看板：</strong></p>
+<p>假设新澳门今晚来了 4 位不同客户，每人都没发惊天大单（以 2027 丁未羊年为例）：</p>
+<ul><li>客户甲：<code>新 特码 01 13 各300</code></li><li>客户乙：<code>新 特肖 羊 1,000</code>（羊在 2027 年包含 <code>01、13、25、37、49</code> 共 5 码，折合每码承担约 <code>200</code> 份特肖敞口）</li><li>客户丙：<code>新 红波 1,700</code>（红波 17 码，折合每个红波号分摊 <code>100</code>，而 <code>01</code> 和 <code>13</code> 恰好都在红波里）</li><li>客户丁：<code>新 红单 800</code>（红单 8 码，折合每个红单号分摊 <code>100</code>，<code>01</code> 和 <code>13</code> 又一次命中！）</li></ul>
+<p>把这 4 笔普通订单叠加到单号上核对时，你会发现 <code>01</code> 号和 <code>13</code> 号实际承受的综合命中核算额，远远高出排在第 30 名的冷门号！靠人眼在聊天记录或普通表格里根本加不出这种跨玩法叠加，唯有依赖<strong>开奖前 49 码实时统计看板</strong>把所有相关明细聚合到 <code>01–49</code> 每一个球号上。</p>
+<h2 id="二开奖前-21002127-三步核查-sop按区域隔离执行">二、开奖前 21:00–21:27 三步核查 SOP（按区域隔离执行）</h2>
+<p>香港（21:30）、新澳门（21:32）、老澳门（21:35）三套账本各自独立开奖，<strong>切忌把三区的 49 码混在一起看汇总</strong>！正确节奏如下：</p>
+<h3 id="第-1-步2110-首扫切换对应区域按降序排行锁定前-8-个集中号">第 1 步（21:10 首扫）：切换对应区域，按「降序排行」锁定前 8 个集中号</h3>
+<p>打开 <a href="https://808008080.xyz/p/sulubao-win?utm_source=github" target="_blank" rel="noopener noreferrer">速录宝 Windows 电脑版</a>「看板 / 风控」模块，先切到即将最先封盘的区域（例如周二/四/六先看香港，其余日子先看新澳门）：</p>
+<ol><li>查看 <strong>49 码额度分布排行</strong>（从最高单码降序排列），重点盯住前 5–8 个红/蓝/绿球号；</li><li>顺手核对右侧<strong>总投入、预计退水(FS)支出、全盘盈亏临界线</strong>：知道今晚总共收了多少有效本金、扣完退水后实留多少，心里先有一把尺子；</li><li>如果前 3 名的单个号码已经显著高于你心理预设的安全上限（比如某一个号单独占了全场特码总额的 15% 以上），立刻标为重点观察对象。</li></ol>
+<h3 id="第-2-步2118-测算用自定义单码上限与滑块-30-秒算出超限差额">第 2 步（21:18 测算）：用「自定义单码上限」与滑块 30 秒算出超限差额</h3>
+<p>发现个别单码集中偏高时，千万不要拍脑袋估算应该分流多少，直接按下面两步精确测算：</p>
+<ol><li><strong>输入你的单码上限值</strong>（或拖动上限预警滑块）：系统会瞬间用醒目颜色把所有<strong>超过该上限值的号码</strong>自动筛出来，并逐号算出精确的<strong>超限差额</strong>（即：当前单码合计 − 你的自定义上限）；</li><li><strong>动态对比不同上限档位下的盈亏曲线</strong>：左右微调滑块，就能实时预览「当上限设为 A 时，如果命中峰值号和命中冷门号分别是什么结果；当上限收紧到 B 时，超限差额清单变成哪些号码」——把主观焦虑变成一目了然的精确数字表格。</li></ol>
+<p><em>(补充：如果只是想单独验证某个包码方案在给定赔率和退水(FS)下最多包几码不亏，也可以随时打开本站免登录的 <a href="https://808008080.xyz/tools/rebate?utm_source=github" target="_blank" rel="noopener noreferrer">退水(FS)与保本码数计算器</a> 输入赔率与退水比例即刻反推保本线。)</em></p>
+<h3 id="第-3-步2123-复查切出特码视角横扫平特一肖-特肖-平尾-连肖四大副表">第 3 步（21:23 复查）：切出特码视角，横扫「平特一肖 / 特肖 / 平尾 / 连肖」四大副表</h3>
+<p>很多人只顾着盯 49 个特码单号，却漏看了平特和连肖方向的集中度！在封盘前最后 5 分钟，务必把下面 4 个子页签各扫 10 秒：</p>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>副表模块</th><th>重点盯什么？</th><th>为什么不能漏看？</th></tr></thead><tbody><tr><td><strong>平特一肖汇总</strong></td><td>哪 1–2 个生肖累计投入明显高于其他 10 肖</td><td>平特一肖单期最多可同时命中 6–7 个不同生肖，一旦热门肖高度集中且当期多肖齐开，总核算额会叠加放大</td></tr><tr><td><strong>特肖与波色半波</strong></td><td>当年本命 5 码主肖与红波（17 码）是否过度集中</td><td>2027 羊年「羊」含 5 码、红波含 17 码，天然命中概率略高于常规 4 码肖与蓝绿波</td></tr><tr><td><strong>平尾与连尾汇总</strong></td><td>重点核对非 0 尾（各 5 码）与 0 尾（4 码）分布</td><td>同一尾数在 7 球里出现概率极高，连尾多笔叠加时需一眼看出哪组尾数最扎堆</td></tr><tr><td><strong>二至五连肖与不中</strong></td><td>查看高频重叠组合（如多人都报了同一组五不中或三连肖）</td><td>避免 10 位客户不约而同选了同一批冷号导致单组合高度重叠</td></tr></tbody></table></div>
+<h2 id="三结合客观遗漏数据理解客户为什么会扎堆某个号">三、结合「客观遗漏数据」理解客户为什么会扎堆某个号</h2>
+<p>你会发现一个极有规律的现象：每当某个号码或某个生肖连续 40–60 期没开，当晚来追这个冷码的订单就会成倍暴涨。</p>
+<p>想在 21:00 前就预判今晚哪些号码最容易扎堆，可以顺手打开本站免费的 <a href="https://808008080.xyz/draws/omission?utm_source=github" target="_blank" rel="noopener noreferrer">49 码连续多少期没开遗漏表</a> 扫一眼排在前 5 位的长遗漏单码和生肖，提前把预警上限设好。但切记保持统计学清醒：<strong>历史连漏 50 期只是客观已发生的记录，并不会改变下一期独立摇奖中每个球 1/49 的真实数学概率</strong>，看板的意义永远是管住账本的集中度平衡，而不是预测下一期必出什么号。</p>
+<h2 id="四开奖前最后-3-分钟的-4-项硬检查清单">四、开奖前最后 3 分钟的 4 项硬检查清单</h2>
+<ol><li><strong>三区是否分别切完检查？</strong> 周二/四/六务必分别看香港（21:27 截）、新澳（21:29 截）、老澳（21:32 截），避免看完新澳忘了老澳；</li><li><strong>「警告 / 错误」栏是否全部清零？</strong> 没入表的异常单不会计入 49 码看板，必须先把异常单处理完毕再做最终上限测算；</li><li><strong>撤回作废单是否已从总表剔除？</strong> 避免把已作废的大额单算进当前集中项导致误判；</li><li><strong>外出只带手机怎么办？</strong> 若当晚人在外面，<a href="https://808008080.xyz/p/sulubao-apk?utm_source=github" target="_blank" rel="noopener noreferrer">安卓 APK 手机版</a> 同样内置实时数据看板，可随时在竖屏里按区域查看集中项排行与汇总额。</li></ol>
+<p>开奖出号后如何把这套账本 3 分钟结清，请直接衔接阅读 <a href="https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide?utm_source=github" target="_blank" rel="noopener noreferrer">退水(FS)、49 号和局与逐人对账公式手册</a>。</p></div>
+      <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
+          <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
+          <div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：开奖前看 49 码排行时，不同区域的订单会混加在一起吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不会。速录宝看板支持一键切换「香港」「新澳门」「老澳门」独立查看各自的 49 码额度分布、自定义单码上限测算与平特/连肖横向汇总，三个区域账目完全隔离。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：如果「警告/错误」栏里还有未处理的异常单，会被统计进 49 码看板吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不会。只有已确认入表的正式订单才会进入 49 码统计看板。因此实战中务必先在截单前 3 分钟把「警告/错误」栏里的模糊单和撤回单清理干净，再看最终的峰值测算结果。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：怎么快速反推某个赔率和退水比例下，包多少个号码才不亏本？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">可以用恒等公式「保本最大码数 = 含本赔率 ÷ (1 - 退水比例)」，或直接打开本站免登录的退水与 49 和局计算器（/tools/rebate），输入赔率与退水百分比即可自动算出精确保本码数。</div>
+                </div>
+        </section>
+
+      <div style="margin-top:28px;padding:18px 20px;border-radius:16px;background:#F5F8FC;border:1px solid rgba(46,111,209,0.2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong style="display:block;font-size:15px;color:var(--ink-1);">下载速录宝完整客户端，拿日常真实报单免费体验</strong>
+          <span style="font-size:13px;color:var(--ink-3);">支持 Win10/11 连最新版微信自动收单、独立窗口双击手动录单与安卓 APK 随身统计。</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-sec" href="https://808008080.xyz/samples?utm_source=github" rel="noopener">36 条口语拆单样例</a>
+          <a class="btn btn-primary" href="https://808008080.xyz/products?utm_source=github" rel="noopener">前往速录宝官网下载中心 →</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      本文档同步自 <a href="https://808008080.xyz/?utm_source=github" rel="noopener">速录宝官网 (808008080.xyz)</a> · <a href="https://bryanvalenzuelavsab.github.io/">返回开放手册目录</a>
+    </footer>
+  </main>
+</body>
+</html>
