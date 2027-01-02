@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>香港、新澳门、老澳门六合彩区别与三区 3 分钟防串期截单 SOP</title>
+  <meta name="description" content="彻底讲清香港、新澳门、老澳门三区开奖频率、21:30/21:32/21:35 时间差、落球序口径差异，并给出三区混报前缀规范、分级定时截单时间轴与开奖后防串账核对 SOP。" />
+  <link rel="canonical" href="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences" />
+  <link rel="icon" type="image/png" href="https://img.808008080.xyz/app-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="香港、新澳门、老澳门六合彩全面对比：开奖时间、落球顺序、混报前缀与防串期 SOP" />
+  <meta property="og:description" content="彻底讲清香港、新澳门、老澳门三区开奖频率、21:30/21:32/21:35 时间差、落球序口径差异，并给出三区混报前缀规范、分级定时截单时间轴与开奖后防串账核对 SOP。" />
+  <meta property="og:url" content="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences" />
+  <meta property="og:image" content="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" />
+  <style>
+    :root {
+      --brand: #2E6FD1;
+      --brand-hover: #255DB8;
+      --brand-soft: rgba(46, 111, 209, 0.08);
+      --red: #C94A4A;
+      --green: #2E8B57;
+      --ink-1: #141820;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --line: rgba(15, 38, 80, 0.09);
+      --glass: rgba(255, 255, 255, 0.84);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink-1);
+      background:
+        radial-gradient(1080px 440px at 50% -90px, rgba(107, 155, 224, 0.18), transparent 66%),
+        linear-gradient(180deg, #FAFBFD 0%, #F3F6FB 100%);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -16px rgba(15, 45, 98, 0.16), 0 0 0 1px var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 760;
+      font-size: 14.5px;
+      color: var(--ink-1);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 24px; height: 24px; border-radius: 50%; }
+    .top-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .top-link:hover { background: var(--brand-soft); color: var(--brand); }
+    .top-cta {
+      font-size: 12.8px;
+      font-weight: 680;
+      color: #FFF;
+      background: var(--brand);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .top-cta:hover { background: var(--brand-hover); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 72px; }
+    .hero {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 42px -24px rgba(15, 45, 98, 0.12);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+    }
+    .sub { margin: 0 0 22px; color: var(--ink-2); font-size: 15px; max-width: 74ch; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.8px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #3879DC 0%, var(--brand) 100%);
+      color: #FFF;
+      box-shadow: 0 8px 20px -8px rgba(46, 111, 209, 0.42);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-sec {
+      background: #F5F8FC;
+      color: var(--brand-hover);
+      border: 1px solid rgba(46, 111, 209, 0.22);
+    }
+    .btn-sec:hover { background: rgba(46, 111, 209, 0.10); }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 860px) { .shots-grid { grid-template-columns: 1fr; } }
+    .shot-card {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-cap { padding: 12px 15px; }
+    .shot-cap strong { display: block; font-size: 14px; color: var(--ink-1); margin-bottom: 3px; }
+    .shot-cap span { font-size: 12.8px; color: var(--ink-3); display: block; }
+    .card {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px -22px rgba(15, 45, 98, 0.10);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .grid-2 .card { margin-top: 0; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .hint { font-size: 12.5px; color: var(--ink-3); }
+    .table-scroll { overflow-x: auto; }
+    table, .glass-table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--ink-3); font-weight: 650; font-size: 12.5px; }
+    .nowrap { white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; color: var(--ink-2); }
+    .benming {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 27px;
+      height: 23px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.3px;
+      font-weight: 700;
+      color: #FFF;
+      margin: 2px 3px 2px 0;
+    }
+    .w-red { background: var(--red); }
+    .w-blue { background: var(--brand); }
+    .w-green { background: var(--green); }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:focus { outline: none; }
+    .copy-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(46, 111, 209, 0.22); border-color: var(--brand); }
+    .copy-btn:hover { border-color: rgba(46, 111, 209, 0.35); color: var(--brand); background: #F1F5FB; }
+    .copy-btn.is-ok { background: rgba(46, 139, 87, 0.12); color: var(--green); border-color: rgba(46, 139, 87, 0.3); }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+      margin-top: 14px;
+    }
+    .link-box {
+      display: block;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .link-box:hover {
+      background: #FFFFFF;
+      border-color: rgba(46, 111, 209, 0.34);
+      transform: translateY(-1px);
+    }
+    .link-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .link-box strong { display: block; color: var(--brand-hover); margin-bottom: 5px; font-size: 14.8px; line-height: 1.38; }
+    .link-box span { font-size: 13px; color: var(--ink-3); display: block; line-height: 1.55; }
+    .prose h2 { margin: 26px 0 10px; font-size: 1.22rem; }
+    .prose h3 { margin: 18px 0 8px; font-size: 1.04rem; }
+    .prose p, .prose li { color: var(--ink-2); font-size: 15px; }
+    .prose img { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin: 12px 0; }
+    .prose a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+    .prose a:hover { text-decoration: underline; }
+    .tldr-box {
+      margin: 16px 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #F4F8FE;
+      border-left: 3.5px solid var(--brand);
+      color: var(--ink-1);
+      font-size: 14.5px;
+    }
+    footer { margin-top: 32px; font-size: 12.8px; color: var(--ink-3); text-align: center; }
+    footer a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://bryanvalenzuelavsab.github.io/">
+        <img src="https://img.808008080.xyz/app-icon.png" alt="速录宝" width="24" height="24" />
+        <span>速录宝 · 六合彩录单与统计开放手册</span>
+      </a>
+      <nav class="top-links" aria-label="快捷导航">
+        <a class="top-link" href="https://bryanvalenzuelavsab.github.io/">← 手册首页</a>
+        <a class="top-link" href="https://808008080.xyz/tools/picker?utm_source=github" rel="noopener">在线挑码助手</a>
+        <a class="top-link" href="https://808008080.xyz/products?utm_source=github" rel="noopener">Win / 安卓方案</a>
+        <a class="top-cta" href="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences?utm_source=github" rel="noopener">在速录宝官网阅读 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card" style="margin-top:8px;padding:30px 32px;">
+      <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
+      <h1>香港、新澳门、老澳门六合彩全面对比：开奖时间、落球顺序、混报前缀与防串期 SOP</h1>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
+        原文规范地址：<a href="https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences?utm_source=github" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/hk-new-macau-old-macau-draw-differences</a>
+        &nbsp;｜&nbsp;
+        <a href="https://808008080.xyz/zh-hant/a/hk-new-macau-old-macau-draw-differences?utm_source=github" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
+      </div>
+      <div class="tldr-box"><strong>核心要点：</strong>香港每周开奖 3 期（常规周二/四/六 21:30，节假日或金多宝微调），新澳门每日 21:32 开奖，老澳门每日 21:35 开奖——新澳与老澳仅隔 3 分钟，是三区串账最高发的雷区。管住三区不串期只需落实三步：统一「港/新/老」报单前缀 + 按 21:27/21:29/21:32 分区定时截单 + 开奖后按真实落球序三区同屏核对。</div>
+      <img src="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" alt="香港、新澳门、老澳门六合彩有什么区别？开奖时间、期号规则与落球顺序全对比 — 速录宝六合彩录单与免费走势工具" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      <section style="margin:20px 0;">
+          <h2 style="margin:0 0 10px;font-size:1.15rem;">核心维度对照表</h2>
+          <div class="table-scroll">
+            <table class="glass-table">
+              <thead><tr><th>核心对比项</th><th>香港六合彩</th><th>新澳门六合彩</th><th>老澳门六合彩</th></tr></thead>
+              <tbody><tr><td><strong>常规开奖频率</strong></td><td>每周 3 期（周二、四、六，赛马/金多宝偶调周日）</td><td>每日 1 期（全年高频，仅春节特定休市日调整）</td><td>每日 1 期（与新澳完全独立开奖）</td></tr><tr><td><strong>常规开奖时间（北京时间）</strong></td><td>21:30</td><td>21:32</td><td>21:35</td></tr><tr><td><strong>实战建议自动截单时间</strong></td><td>21:27（留 3 分钟清异常单）</td><td>21:29（与老澳隔离）</td><td>21:32（新澳出号后仍可清老澳单）</td></tr><tr><td><strong>球数与落球序结构</strong></td><td>6 个正码 + 1 个特别号码（严格按搅珠落球序）</td><td>6 个正码 + 1 个特码（严格按落球序）</td><td>6 个正码 + 1 个特码（严格按落球序）</td></tr><tr><td><strong>49 码生肖/波色/五行规则</strong></td><td>三区完全一致（农历正月初一换肖）</td><td>三区完全一致（农历正月初一换肖）</td><td>三区完全一致（农历正月初一换肖）</td></tr><tr><td><strong>推荐聊天报单前缀</strong></td><td>港 / 香 / HK</td><td>新 / 新澳 / 澳</td><td>老 / 老澳</td></tr><tr><td><strong>免费实时开奖入口</strong></td><td>/draws/hk</td><td>/draws/macau</td><td>/draws/old-macau</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      <div class="prose"><h2 id="一为什么三区同台记账70-的错账都出在-21302135-这-5-分钟">一、为什么三区同台记账，70% 的错账都出在 21:30–21:35 这 5 分钟？</h2>
+<p>香港、新澳门、老澳门的 49 码生肖、红蓝绿波色、纳音五行、80+ 玩法规则本身是<strong>高度统一</strong>的；真正把人折腾到对不上账的，是<strong>时间密度和称呼模糊</strong>：</p>
+<ol><li><strong>新澳（21:32）与老澳（21:35）只差 3 分钟</strong>：21:30 香港刚出号，21:32 新澳门立刻紧接着开奖，此时还有大批客户正在抓紧最后 2 分钟发老澳门的单。如果人工只盯着一个聊天窗口切 Excel Sheet，极容易把 21:31 发来的老澳门单贴进新澳门账本，或者把 21:33 发来的超期新澳单误当成老澳收了进去。</li><li><strong>「澳」字歧义引发的扯皮</strong>：不同地区的熟客习惯不同——有人口中的「澳」指的是每天 21:32 的新澳门，但另一位老客户发「澳 08 各 200」心里想的却是 21:35 的老澳门！开奖结果两套完全独立，只要录单前没约定清楚「澳」到底归谁，事后必然各执一词。</li><li><strong>周日 / 赛马日香港调期容易漏看</strong>：香港常规周二、周四、周六 21:30 搅珠，但遇到香港赛马日撞期、大型金多宝或公众假期时，经常会顺延到周日或周一开奖。如果还死板地按「周六必开香港」配置截单或默认区域，就会出现把周六空期误录成香港的尴尬。</li></ol>
+<p>需要随时核验三区最新开奖期号与真实落球序，可直接打开本站免费的 <a href="https://808008080.xyz/draws?utm_source=github" target="_blank" rel="noopener noreferrer">三区实时开奖总览</a>（或分别直达 <a href="https://808008080.xyz/draws/hk?utm_source=github" target="_blank" rel="noopener noreferrer">香港开奖</a>、<a href="https://808008080.xyz/draws/macau?utm_source=github" target="_blank" rel="noopener noreferrer">新澳门开奖</a>、<a href="https://808008080.xyz/draws/old-macau?utm_source=github" target="_blank" rel="noopener noreferrer">老澳门开奖</a>）。</p>
+<h2 id="二铁律-1落地三区报单前缀规范彻底消灭澳字歧义">二、铁律 1：落地「三区报单前缀规范」，彻底消灭「澳」字歧义</h2>
+<p>与其每次收到单都去问客户「你这是新澳还是老澳」，不如把下面 3 条极简前缀约定直接写进群公告置顶：</p>
+<ul><li><strong>香港统一写</strong>：<code>港</code> 或 <code>香</code>（例如 <code>港 特码 08 16 各100</code>）；</li><li><strong>新澳门统一写</strong>：<code>新</code> 或 <code>新澳</code>（尽量少用单独一个模糊的「澳」字；若本地习惯单写「澳」默认归新澳，则老澳门必须强制写全 <code>老</code> 或 <code>老澳</code>）；</li><li><strong>老澳门统一写</strong>：<code>老</code> 或 <code>老澳</code>（例如 <code>老澳 11 22 33 44 49 五不中 300</code>）；</li><li><strong>单条消息混报三区</strong>：用换行或斜杠隔开，每段开头带各自前缀：</li><li><code>香 08 16 各100</code></li><li><code>新 三连肖 龙虎兔 各200</code></li><li><code>老 不含特码 平特一肖 蛇马 各150</code></li></ul>
+<p><strong>无前缀兜底规则</strong>：对那些确实只玩固定一个区的熟客，提前在「申报人档案」里绑好他的默认区域（例如老张默认香港、小李默认老澳门）；而对平时同时玩两个以上区域的客户，<strong>宁可把他的无前缀报单拦进警告栏问一句，也绝不盲目猜区入账</strong>。</p>
+<h2 id="三铁律-2按-2127-2129-2132-执行三阶错峰截单时间轴">三、铁律 2：按 21:27 → 21:29 → 21:32 执行「三阶错峰截单时间轴」</h2>
+<p>不要等 21:30 钟声响了才手忙脚乱点封盘，按下面这份精确到分钟的作业时间轴操作，三区互不踩脚：</p>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>北京时间</th><th>作业动作</th><th>关键检查点</th></tr></thead><tbody><tr><td><strong>21:15</strong></td><td>进入高峰备战态</td><td>核对三区当期期号是否全部正确（尤其确认今晚香港是否开奖）</td></tr><tr><td><strong>21:20</strong></td><td>第一轮风控快扫</td><td>打开三个区域各自的 49 码额度分布排行，提前留意单码集中项与单码上限提醒</td></tr><tr><td><strong>21:27</strong></td><td><strong>香港自动截单</strong></td><td>停止接收香港新单；用 3 分钟清扫香港「警告/错误」栏与撤回单，此时新澳/老澳照常收单</td></tr><tr><td><strong>21:29</strong></td><td><strong>新澳门自动截单</strong></td><td>停止接收新澳新单；清扫新澳异常单；此时老澳门仍剩 3 分钟黄金收单期</td></tr><tr><td><strong>21:30</strong></td><td>香港开奖出号</td><td>暂不急着给客户发香港总账，先稳住老澳门最后 2 分钟收单</td></tr><tr><td><strong>21:32</strong></td><td><strong>老澳门自动截单 + 新澳出号</strong></td><td>老澳封盘清异常单；核对香港与新澳门开奖落球序</td></tr><tr><td><strong>21:35</strong></td><td>老澳门开奖出号</td><td>三区全部开奖完毕，统一触发三区标红兑奖与逐人汇总回执</td></tr></tbody></table></div>
+<p>在 <a href="https://808008080.xyz/p/sulubao-win?utm_source=github" target="_blank" rel="noopener noreferrer">速录宝 Windows 电脑版</a> 中，上述三个截单时间点可以直接设为独立定时器，到点后只封停对应区并自动回复已截单，彻底解放人工盯表。</p>
+<h2 id="四铁律-3开奖核对必须盯紧真实落球顺序别被大小排序带偏">四、铁律 3：开奖核对必须盯紧「真实落球顺序」，别被大小排序带偏</h2>
+<p>网上不少简陋查号站为了排版省事，把前 6 个正码按从小到大排序展示，结果隐藏了真实摇奖顺序：</p>
+<ul><li><strong>为什么落球序很重要？</strong> 很多地区存在「正码 1–6 定位（平码一至平码六单双大小波色）」玩法，或者核对当期摇奖真实轨迹时，<strong>第 1 球落出 <code>37</code> 和排序后的最小码 <code>04</code> 完全不是一回事</strong>；</li><li>无论查看官网免费的 <a href="https://808008080.xyz/draws/hk?utm_source=github" target="_blank" rel="noopener noreferrer">香港</a> / <a href="https://808008080.xyz/draws/macau?utm_source=github" target="_blank" rel="noopener noreferrer">新澳门</a> / <a href="https://808008080.xyz/draws/old-macau?utm_source=github" target="_blank" rel="noopener noreferrer">老澳门</a> 开奖页，还是软件内同步开奖号，都只认<strong>真实落球顺序</strong>，且核对完开奖号码后，直接看订单总表的<strong>整行标红</strong>结果与「兑奖」模块的<strong>三区横向盈亏总表</strong>（含各区总投入、退水支出、命中核算与净盈亏），一键复制逐人合账回执，彻底避免分 3 次发账把客户看晕。</li></ul>
+<h2 id="五三区混账紧急救火发现录错区了怎么办">五、三区混账紧急救火：发现录错区了怎么办？</h2>
+<p>万一在封盘前 1 分钟发现某笔单错录了区域（比如老澳错进了新澳）：</p>
+<ol><li><strong>绝对不要等到开奖后再改</strong>：封盘前立刻在原区删除/作废该笔记录、在正确区域重新入表，并立即向申报人补发一条带正确区域前缀的更正回执；</li><li><strong>切勿跨区借用开奖号</strong>：如果已超过正确区封盘时间才发现对方漏写前缀，按提前约定的群规作废退本或顺延处理，保留聊天原文截图与系统日志，避免事后扯皮。</li></ol>
+<p>配套阅读：<a href="https://808008080.xyz/a/wechat-auto-stats-setup-guide?utm_source=github" target="_blank" rel="noopener noreferrer">微信自动收单防漏单与撤回排障 SOP</a> · <a href="https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide?utm_source=github" target="_blank" rel="noopener noreferrer">退水(FS)、49 号和局与逐人对账公式手册</a>。</p></div>
+      <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
+          <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
+          <div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：新澳门和老澳门开奖结果是一样的吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">完全不一样。新澳门（每日 21:32）和老澳门（每日 21:35）是两套完全独立的开奖体系，期号、落球顺序和特码各算各的，记账与开奖核对必须严格分栏隔离。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：同一位客户今晚同时报了香港、新澳门和老澳门，开奖后需要分 3 次给他发对账单吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不需要。只要提前在申报人档案里把该客户的微信昵称归到同一名下，开奖后软件既支持按单个区域分看明细，也支持一键合并生成包含三区总投入、退水(FS)、命中与净盈亏的单一逐人对账单。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：周二/四/六以外的日子，香港六合彩一定不开奖吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">不一定。遇到香港大型赛马日撞期、金多宝或公众假期时，香港搅珠日期偶尔会调整至周日或周一。开奖前建议先在免费开奖总览（/draws/hk）确认当期下期开奖日期，避免误判空期。</div>
+                </div>
+        </section>
+
+      <div style="margin-top:28px;padding:18px 20px;border-radius:16px;background:#F5F8FC;border:1px solid rgba(46,111,209,0.2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong style="display:block;font-size:15px;color:var(--ink-1);">下载速录宝完整客户端，拿日常真实报单免费体验</strong>
+          <span style="font-size:13px;color:var(--ink-3);">支持 Win10/11 连最新版微信自动收单、独立窗口双击手动录单与安卓 APK 随身统计。</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-sec" href="https://808008080.xyz/samples?utm_source=github" rel="noopener">36 条口语拆单样例</a>
+          <a class="btn btn-primary" href="https://808008080.xyz/products?utm_source=github" rel="noopener">前往速录宝官网下载中心 →</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      本文档同步自 <a href="https://808008080.xyz/?utm_source=github" rel="noopener">速录宝官网 (808008080.xyz)</a> · <a href="https://bryanvalenzuelavsab.github.io/">返回开放手册目录</a>
+    </footer>
+  </main>
+</body>
+</html>
