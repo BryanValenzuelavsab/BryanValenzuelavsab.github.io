@@ -1,7 +1,7 @@
 # 速录宝官网与正版辨别：避开同名打字软件，及下载安装后 10 分钟实测验收清单
 
 > **核心要点**：搜索「速录宝」会同时出现电脑并击打字输入法、手机录音转文字 App 与港/新澳/老澳六合彩录单软件三类完全不同的产品。正版六合彩录单软件唯一官网为 808008080.xyz（提供功能说明与免费工具），正版 Windows 10/11 与安卓 APK 安装包仅在唯一官方 Telegram 群 @lhczhld 置顶发放，下载完整客户端即可本机免费体验。
-> **原文与完整交互演示**：[https://808008080.xyz/a/sulubao-official-download-guide](https://808008080.xyz/a/sulubao-official-download-guide?utm_source=github) ｜ [繁體中文版](https://808008080.xyz/zh-hant/a/sulubao-official-download-guide?utm_source=github)
+> **原文与完整交互演示**：[https://808008080.xyz/a/sulubao-official-download-guide](https://808008080.xyz/a/sulubao-official-download-guide) ｜ [繁體中文版](https://808008080.xyz/zh-hant/a/sulubao-official-download-guide)
 
 ## 核心维度对照表
 
@@ -37,7 +37,7 @@
 ### 第 1 步（2 分钟）：首次建库与三区基础参数校准
 
 1. 打开软件确认默认账本保存在你本机的固定文件夹中（纯本地加密，无需注册任何官方云账号）。
-2. 检查**当前生效农历生肖年**是否与当期一致（例如 `2027-02-05` 除夕前应为丙午马年、`2027-02-06` 正月初一起为丁未羊年，详细换肖节点见 [2027 羊年换肖对照表](https://808008080.xyz/a/2026-horse-to-2027-goat-lunar-zodiac-shift?utm_source=github)）。
+2. 检查**当前生效农历生肖年**是否与当期一致（例如 `2027-02-05` 除夕前应为丙午马年、`2027-02-06` 正月初一起为丁未羊年，详细换肖节点见 [2027 羊年换肖对照表](https://808008080.xyz/a/2026-horse-to-2027-goat-lunar-zodiac-shift)）。
 3. 核对香港、新澳门、老澳门三个区域的默认赔率表、常见退水(FS)档位，以及 **49 号和局**（是否退本）与**「计本 / 净赔」**结算习惯——先把规则对齐，后面所有自动算账才会分毫不差。
 
 ### 第 2 步（3 分钟）：拿 5 条「最容易算错的硬核口语」盲测拆单
@@ -50,7 +50,7 @@
 4. `老澳 不含特码 平特一肖 龙虎各200` —— 核验玩法标签是否明确标出「不含特码」；
 5. `香 08 16 各100 / 新 龙兔各200 / 老 11 22 33 44 49 五不中 300` —— 核验同一条消息是否自动拆分为三行并打上不同区域色标。
 
-每条拆出的注数，你还可以同步打开本站免费的 [复式注数表与胆拖计算器](https://808008080.xyz/tools/calculator?utm_source=github) 交叉核对，两边数值必须 100% 吻合。
+每条拆出的注数，你还可以同步打开本站免费的 [复式注数表与胆拖计算器](https://808008080.xyz/tools/calculator) 交叉核对，两边数值必须 100% 吻合。
 
 ### 第 3 步（2 分钟）：实测鼠标双击「监听」与剪贴板「复制」
 
@@ -66,13 +66,13 @@
 
 ### 第 5 步（1 分钟）：测试本地备份导出与恢复
 
-在系统设置里做一次手动本地导出，确认你能清楚看到备份文件落在自己电脑的哪个目录里；如果希望防硬盘损坏，再按 [纯本地加密与坚果云备份实操](https://808008080.xyz/a/local-encryption-jianguoyun-backup-security?utm_source=github) 绑定你自己的个人坚果云空间。
+在系统设置里做一次手动本地导出，确认你能清楚看到备份文件落在自己电脑的哪个目录里；如果希望防硬盘损坏，再按 [纯本地加密与坚果云备份实操](https://808008080.xyz/a/local-encryption-jianguoyun-backup-security) 绑定你自己的个人坚果云空间。
 
 ## 四、验收通过后的下一步建议
 
-- **准备开启微信自动收单**：先拿小号或测试群按 [微信自动收单防漏单与撤回排障 SOP](https://808008080.xyz/a/wechat-auto-stats-setup-guide?utm_source=github) 跑稳 1–2 期，熟悉「已录入 / 警告 / 错误 / 已跳过」四栏日志与分区域定时截单，再切入主力群。
-- **平时有外出移动统计需求**：建议同时阅读 [Windows 电脑版与安卓 APK 选型与文件衔接说明](https://808008080.xyz/a/sulubao-windows-vs-android-apk?utm_source=github)，明确手机端与电脑端的导入导出配合节奏。
-- **老用户从「智慧订单」迁移**：可直接看 [智慧订单与速录宝演进对照](https://808008080.xyz/a/zhihui-dingdan-vs-sulubao?utm_source=github) 了解界面与新增玩法差异。
+- **准备开启微信自动收单**：先拿小号或测试群按 [微信自动收单防漏单与撤回排障 SOP](https://808008080.xyz/a/wechat-auto-stats-setup-guide) 跑稳 1–2 期，熟悉「已录入 / 警告 / 错误 / 已跳过」四栏日志与分区域定时截单，再切入主力群。
+- **平时有外出移动统计需求**：建议同时阅读 [Windows 电脑版与安卓 APK 选型与文件衔接说明](https://808008080.xyz/a/sulubao-windows-vs-android-apk)，明确手机端与电脑端的导入导出配合节奏。
+- **老用户从「智慧订单」迁移**：可直接看 [智慧订单与速录宝演进对照](https://808008080.xyz/a/zhihui-dingdan-vs-sulubao) 了解界面与新增玩法差异。
 
 ## 常见问题解答
 
@@ -91,6 +91,6 @@ Windows 电脑版与安卓 APK 手机版均支持更换设备换绑；同时建�
 ---
 
 ### 相关在线工具与参考手册
-- [六合彩在线挑码助手（11类属性挑杀 / 文本频次 / 复式胆拖推演 / 49码速查表）](https://808008080.xyz/tools/picker?utm_source=github)
-- [香港 · 新澳门 · 老澳门 80+ 玩法规则与口语简写手册](https://808008080.xyz/playtypes?utm_source=github)
-- [Windows 电脑版与安卓手机版双端功能对比](https://808008080.xyz/products?utm_source=github)
+- [六合彩在线挑码助手（11类属性挑杀 / 文本频次 / 复式胆拖推演 / 49码速查表）](https://808008080.xyz/tools/picker)
+- [香港 · 新澳门 · 老澳门 80+ 玩法规则与口语简写手册](https://808008080.xyz/playtypes)
+- [Windows 电脑版与安卓手机版双端功能对比](https://808008080.xyz/products)
