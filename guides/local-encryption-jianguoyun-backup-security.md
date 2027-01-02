@@ -1,7 +1,7 @@
 # 六合彩统计账本怎么防丢失防泄露？纯本地加密架构、3-2-1 备份与个人坚果云配置指南
 
 > **核心要点**：统计账本最怕两件事：一是数据上传到第三方服务器导致隐私泄露或平台停服丢账，二是只存在一台电脑 C 盘里，重装系统或硬盘损坏一夜清零。最稳妥的架构是「软件默认纯本地加密存储 + 3-2-1 分层备份（非系统盘主库 + 个人坚果云加密同步 + 季度离线 U 盘归档）」，数据权 100% 掌握在自己手里。
-> **原文与完整交互演示**：[https://808008080.xyz/a/local-encryption-jianguoyun-backup-security](https://808008080.xyz/a/local-encryption-jianguoyun-backup-security?utm_source=github) ｜ [繁體中文版](https://808008080.xyz/zh-hant/a/local-encryption-jianguoyun-backup-security?utm_source=github)
+> **原文与完整交互演示**：[https://808008080.xyz/a/local-encryption-jianguoyun-backup-security](https://808008080.xyz/a/local-encryption-jianguoyun-backup-security) ｜ [繁體中文版](https://808008080.xyz/zh-hant/a/local-encryption-jianguoyun-backup-security)
 
 ## 核心维度对照表
 
@@ -25,7 +25,7 @@
 在数据安全领域最经得起考验的是 **3-2-1 原则**（3 份副本、2 种不同介质、1 份异地留底）。套到日常六合彩统计记账里，具体动作极其简单：
 
 ### 1. 主库落户非系统盘（防重装 C 盘清零）
-- 安装或解压 [速录宝 Windows 电脑版](https://808008080.xyz/p/sulubao-win?utm_source=github) 时，**绝对不要放在桌面或 C 盘根目录**；
+- 安装或解压 [速录宝 Windows 电脑版](https://808008080.xyz/p/sulubao-win) 时，**绝对不要放在桌面或 C 盘根目录**；
 - 建一个干净的无特殊符号目录（例如 `D:\SuLuBao\`），这样即使哪天系统崩溃需要格式化重装 C 盘，D 盘的本地加密账本、客户档案与设置文件依然完好无损。
 
 ### 2. 绑定「个人坚果云」做自动加密异地留底
@@ -52,7 +52,7 @@
 2. **执行设备换绑**：联系官方群内指引完成新旧设备换绑（Windows 电脑版与安卓 APK 均支持正常换机换绑，原有 365 天包换肖长期授权无缝延续）；
 3. **拉取最新加密备份**：登录你的个人坚果云下载最近一期备份快照（或插入离线 U 盘拷贝）；
 4. **一键导入恢复**：打开软件执行账本恢复/导入，核对三项核心资产是否完整回来——**① 客户档案与独立退水(FS)设置；② 方言「替换设置」词典；③ 历史未结往来账余额**；
-5. **复核微信连接与三区定时截单**：若使用电脑版自动收单，按 [微信自动收单配置 SOP](https://808008080.xyz/a/wechat-auto-stats-setup-guide?utm_source=github) 重新勾选监控白名单与 21:27 / 21:29 / 21:32 定时截单即可恢复常态。
+5. **复核微信连接与三区定时截单**：若使用电脑版自动收单，按 [微信自动收单配置 SOP](https://808008080.xyz/a/wechat-auto-stats-setup-guide) 重新勾选监控白名单与 21:27 / 21:29 / 21:32 定时截单即可恢复常态。
 
 ## 五、日常防泄露的 3 条操作员个人纪律
 
@@ -78,6 +78,6 @@
 ---
 
 ### 相关在线工具与参考手册
-- [六合彩在线挑码助手（11类属性挑杀 / 文本频次 / 复式胆拖推演 / 49码速查表）](https://808008080.xyz/tools/picker?utm_source=github)
-- [香港 · 新澳门 · 老澳门 80+ 玩法规则与口语简写手册](https://808008080.xyz/playtypes?utm_source=github)
-- [Windows 电脑版与安卓手机版双端功能对比](https://808008080.xyz/products?utm_source=github)
+- [六合彩在线挑码助手（11类属性挑杀 / 文本频次 / 复式胆拖推演 / 49码速查表）](https://808008080.xyz/tools/picker)
+- [香港 · 新澳门 · 老澳门 80+ 玩法规则与口语简写手册](https://808008080.xyz/playtypes)
+- [Windows 电脑版与安卓手机版双端功能对比](https://808008080.xyz/products)
