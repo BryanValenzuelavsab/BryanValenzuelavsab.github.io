@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>六合彩复式注数表与胆拖公式大全：三中二、连肖带主肖与连尾带0尾推导</title>
+  <meta name="description" content="完整收录六合彩二至五肖/连尾/连码复式注数速查表 C(n,k) 与胆拖公式 C(T,K-D)，重点拆解 3 个最易算错的实务算例：三连肖马蛇拖10肖跨年主肖拆档、三连尾带0尾拆分与三中二双档实开中奖注数。" />
+  <link rel="canonical" href="https://808008080.xyz/a/mark6-multiple-banker-bet-table-formula" />
+  <link rel="icon" type="image/png" href="https://img.808008080.xyz/app-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="六合彩复式注数表与胆拖公式完全手册：连码、连肖带主肖、连尾带零尾手算推导" />
+  <meta property="og:description" content="完整收录六合彩二至五肖/连尾/连码复式注数速查表 C(n,k) 与胆拖公式 C(T,K-D)，重点拆解 3 个最易算错的实务算例：三连肖马蛇拖10肖跨年主肖拆档、三连尾带0尾拆分与三中二双档实开中奖注数。" />
+  <meta property="og:url" content="https://808008080.xyz/a/mark6-multiple-banker-bet-table-formula" />
+  <meta property="og:image" content="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" />
+  <style>
+    :root {
+      --brand: #2E6FD1;
+      --brand-hover: #255DB8;
+      --brand-soft: rgba(46, 111, 209, 0.08);
+      --red: #C94A4A;
+      --green: #2E8B57;
+      --ink-1: #141820;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --line: rgba(15, 38, 80, 0.09);
+      --glass: rgba(255, 255, 255, 0.84);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink-1);
+      background:
+        radial-gradient(1080px 440px at 50% -90px, rgba(107, 155, 224, 0.18), transparent 66%),
+        linear-gradient(180deg, #FAFBFD 0%, #F3F6FB 100%);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      max-width: 1080px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 10px 28px -16px rgba(15, 45, 98, 0.16), 0 0 0 1px var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 760;
+      font-size: 14.5px;
+      color: var(--ink-1);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 24px; height: 24px; border-radius: 50%; }
+    .top-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .top-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .top-link:hover { background: var(--brand-soft); color: var(--brand); }
+    .top-cta {
+      font-size: 12.8px;
+      font-weight: 680;
+      color: #FFF;
+      background: var(--brand);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .top-cta:hover { background: var(--brand-hover); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 72px; }
+    .hero {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 42px -24px rgba(15, 45, 98, 0.12);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+    }
+    .sub { margin: 0 0 22px; color: var(--ink-2); font-size: 15px; max-width: 74ch; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.8px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #3879DC 0%, var(--brand) 100%);
+      color: #FFF;
+      box-shadow: 0 8px 20px -8px rgba(46, 111, 209, 0.42);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-sec {
+      background: #F5F8FC;
+      color: var(--brand-hover);
+      border: 1px solid rgba(46, 111, 209, 0.22);
+    }
+    .btn-sec:hover { background: rgba(46, 111, 209, 0.10); }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    @media (max-width: 860px) { .shots-grid { grid-template-columns: 1fr; } }
+    .shot-card {
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .shot-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-cap { padding: 12px 15px; }
+    .shot-cap strong { display: block; font-size: 14px; color: var(--ink-1); margin-bottom: 3px; }
+    .shot-cap span { font-size: 12.8px; color: var(--ink-3); display: block; }
+    .card {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 28px -22px rgba(15, 45, 98, 0.10);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .grid-2 .card { margin-top: 0; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    h2 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .hint { font-size: 12.5px; color: var(--ink-3); }
+    .table-scroll { overflow-x: auto; }
+    table, .glass-table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--ink-3); font-weight: 650; font-size: 12.5px; }
+    .nowrap { white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.8px; color: var(--ink-2); }
+    .benming {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--brand-soft);
+      color: var(--brand-hover);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 27px;
+      height: 23px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.3px;
+      font-weight: 700;
+      color: #FFF;
+      margin: 2px 3px 2px 0;
+    }
+    .w-red { background: var(--red); }
+    .w-blue { background: var(--brand); }
+    .w-green { background: var(--green); }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #F8FAFC;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:focus { outline: none; }
+    .copy-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(46, 111, 209, 0.22); border-color: var(--brand); }
+    .copy-btn:hover { border-color: rgba(46, 111, 209, 0.35); color: var(--brand); background: #F1F5FB; }
+    .copy-btn.is-ok { background: rgba(46, 139, 87, 0.12); color: var(--green); border-color: rgba(46, 139, 87, 0.3); }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+      margin-top: 14px;
+    }
+    .link-box {
+      display: block;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #F8FAFD;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+    }
+    .link-box:hover {
+      background: #FFFFFF;
+      border-color: rgba(46, 111, 209, 0.34);
+      transform: translateY(-1px);
+    }
+    .link-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .link-box strong { display: block; color: var(--brand-hover); margin-bottom: 5px; font-size: 14.8px; line-height: 1.38; }
+    .link-box span { font-size: 13px; color: var(--ink-3); display: block; line-height: 1.55; }
+    .prose h2 { margin: 26px 0 10px; font-size: 1.22rem; }
+    .prose h3 { margin: 18px 0 8px; font-size: 1.04rem; }
+    .prose p, .prose li { color: var(--ink-2); font-size: 15px; }
+    .prose img { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); margin: 12px 0; }
+    .prose a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+    .prose a:hover { text-decoration: underline; }
+    .tldr-box {
+      margin: 16px 0 20px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #F4F8FE;
+      border-left: 3.5px solid var(--brand);
+      color: var(--ink-1);
+      font-size: 14.5px;
+    }
+    footer { margin-top: 32px; font-size: 12.8px; color: var(--ink-3); text-align: center; }
+    footer a { color: var(--brand-hover); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://bryanvalenzuelavsab.github.io/">
+        <img src="https://img.808008080.xyz/app-icon.png" alt="速录宝" width="24" height="24" />
+        <span>速录宝 · 六合彩录单与统计开放手册</span>
+      </a>
+      <nav class="top-links" aria-label="快捷导航">
+        <a class="top-link" href="https://bryanvalenzuelavsab.github.io/">← 手册首页</a>
+        <a class="top-link" href="https://808008080.xyz/tools/picker?utm_source=github" rel="noopener">在线挑码助手</a>
+        <a class="top-link" href="https://808008080.xyz/products?utm_source=github" rel="noopener">Win / 安卓方案</a>
+        <a class="top-cta" href="https://808008080.xyz/a/mark6-multiple-banker-bet-table-formula?utm_source=github" rel="noopener">在速录宝官网阅读 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card" style="margin-top:8px;padding:30px 32px;">
+      <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
+      <h1>六合彩复式注数表与胆拖公式完全手册：连码、连肖带主肖、连尾带零尾手算推导</h1>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
+        原文规范地址：<a href="https://808008080.xyz/a/mark6-multiple-banker-bet-table-formula?utm_source=github" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/mark6-multiple-banker-bet-table-formula</a>
+        &nbsp;｜&nbsp;
+        <a href="https://808008080.xyz/zh-hant/a/mark6-multiple-banker-bet-table-formula?utm_source=github" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
+      </div>
+      <div class="tldr-box"><strong>核心要点：</strong>常规复式注数统一按组合公式 C(n, k) 计算，胆拖注数按 C(T, K - D) 计算（D 为胆数、T 为拖数、K 为玩法所需数）。实务算账真正容易翻车的不是总注数，而是「连肖含当年本命 5 码主肖」与「连尾含 4 码 0 尾」的双档拆分，以及三中二/二中特实开命中后的全中与普通中双档注数分配。</div>
+      <img src="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" alt="六合彩复式注数表与胆拖公式大全：三中二、连肖带主肖、连尾带零尾拆注速查 — 速录宝六合彩录单与免费走势工具" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      <section style="margin:20px 0;">
+          <h2 style="margin:0 0 10px;font-size:1.15rem;">核心维度对照表</h2>
+          <div class="table-scroll">
+            <table class="glass-table">
+              <thead><tr><th>所选个数 n</th><th>二全中 / 二连肖 / 二连尾 C(n,2)</th><th>三中二 / 三全中 / 三连肖 C(n,3)</th><th>四连肖 / 四连尾 C(n,4)</th><th>五不中 / 五连肖 C(n,5)</th></tr></thead>
+              <tbody><tr><td><strong>2 个</strong></td><td>1 注</td><td>—</td><td>—</td><td>—</td></tr><tr><td><strong>3 个</strong></td><td>3 注</td><td>1 注</td><td>—</td><td>—</td></tr><tr><td><strong>4 个</strong></td><td>6 注</td><td>4 注</td><td>1 注</td><td>—</td></tr><tr><td><strong>5 个</strong></td><td>10 注</td><td>10 注</td><td>5 注</td><td>1 注</td></tr><tr><td><strong>6 个</strong></td><td>15 注</td><td>20 注</td><td>15 注</td><td>6 注</td></tr><tr><td><strong>7 个</strong></td><td>21 注</td><td>35 注</td><td>35 注</td><td>21 注</td></tr><tr><td><strong>8 个</strong></td><td>28 注</td><td>56 注</td><td>70 注</td><td>56 注</td></tr><tr><td><strong>9 个</strong></td><td>36 注</td><td>84 注</td><td>126 注</td><td>126 注</td></tr><tr><td><strong>10 个</strong></td><td>45 注</td><td>120 注</td><td>210 注</td><td>252 注</td></tr><tr><td><strong>11 个</strong></td><td>55 注</td><td>165 注</td><td>330 注</td><td>462 注</td></tr><tr><td><strong>12 个</strong></td><td>66 注</td><td>220 注</td><td>495 注</td><td>792 注</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      <div class="prose"><h2 id="一两套万能底层公式常规复式与胆拖">一、两套万能底层公式：常规复式与胆拖</h2>
+<p>无论玩法叫「三中二」「二中特」「三连肖」「四连尾」还是「六不中」，只要不区分先后顺序，底层的总注数只服从两个高中组合数学公式：</p>
+<ol><li><strong>常规复式注数公式</strong>：从 <code>n</code> 个候选号码/生肖/尾数中任取 <code>k</code> 个组成一注，记作 <code>C(n, k)</code>：</li></ol>
+<ul><li><code>C(n, 2) = n × (n - 1) ÷ 2</code></li><li><code>C(n, 3) = n × (n - 1) × (n - 2) ÷ 6</code></li><li><code>C(n, 4) = n × (n - 1) × (n - 2) × (n - 3) ÷ 24</code></li><li><code>C(n, 5) = n × (n - 1) × (n - 2) × (n - 3) × (n - 4) ÷ 120</code></li></ul>
+<ol><li><strong>胆拖注数公式</strong>：选定 <code>D</code> 个必含的「胆」，再从其余 <code>T</code> 个互不重复的「拖」中补齐剩下的 <code>K - D</code> 个，记作 <code>C(T, K - D)</code>（硬约束：<code>1 ≤ D &lt; K</code>，且胆与拖<strong>绝不能有重叠</strong>，否则展开后会出现非法重复组合）。</li></ol>
+<h3 id="常用胆拖速查表直接背或存表核对">常用胆拖速查表（直接背或存表核对）</h3>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>玩法（K 值）</th><th>胆数 D</th><th>拖数 T</th><th>计算公式</th><th>展开注数</th></tr></thead><tbody><tr><td>二中二 / 二连肖（K=2）</td><td>1 胆</td><td>5 拖</td><td><code>C(5, 1)</code></td><td><strong>5 注</strong></td></tr><tr><td>三中二 / 三连肖（K=3）</td><td>1 胆</td><td>6 拖</td><td><code>C(6, 2) = 6×5÷2</code></td><td><strong>15 注</strong></td></tr><tr><td>三中二 / 三连肖（K=3）</td><td>2 胆</td><td>10 拖</td><td><code>C(10, 1)</code></td><td><strong>10 注</strong></td></tr><tr><td>四连肖 / 四连尾（K=4）</td><td>2 胆</td><td>6 拖</td><td><code>C(6, 2) = 6×5÷2</code></td><td><strong>15 注</strong></td></tr><tr><td>五不中（K=5）</td><td>2 胆</td><td>5 拖</td><td><code>C(5, 3) = 5×4÷2</code></td><td><strong>10 注</strong></td></tr><tr><td>五不中（K=5）</td><td>3 胆</td><td>6 拖</td><td><code>C(6, 2) = 6×5÷2</code></td><td><strong>15 注</strong></td></tr></tbody></table></div>
+<p>遇到更复杂的多选（如八不中至十二不中复式），不必手算，直接打开本站免登录的 <a href="https://808008080.xyz/tools/calculator?utm_source=github" target="_blank" rel="noopener noreferrer">复式注数表与胆拖计算器</a> 输入号码/生肖即可秒出完整展开明细。</p>
+<h2 id="二实战算账第-1-坑连肖带主肖双档拆分附跨年翻转实例">二、实战算账第 1 坑：连肖「带主肖」双档拆分（附跨年翻转实例）</h2>
+<p>为什么连肖复式和胆拖不能只算一个总注数？因为每年的<strong>本命肖有 5 个号码</strong>（<code>01/13/25/37/49</code>），其余 11 个生肖各只有 4 个号码。凡是组合里包含了当年本命肖的注，中奖概率显著高于全 4 码组合，因此规则上必须单独按<strong>「带主肖」低赔率档位</strong>结算。</p>
+<h3 id="通用拆档公式设所选-n-个生肖中包含当年主肖">通用拆档公式（设所选 <code>n</code> 个生肖中包含当年主肖）</h3>
+<ul><li><strong>总注数</strong>：<code>Total = C(n, k)</code></li><li><strong>含主肖注数（主肖档）</strong>：把主肖固定占 1 个名额，再从其余 <code>n - 1</code> 个非主肖里任选 <code>k - 1</code> 个 → <strong><code>Special = C(n - 1, k - 1)</code></strong></li><li><strong>不含主肖注数（常规档）</strong>：从其余 <code>n - 1</code> 个非主肖里任选 <code>k</code> 个 → <strong><code>Normal = C(n - 1, k)</code></strong></li><li><strong>校验恒等式</strong>：<code>Special + Normal = C(n - 1, k - 1) + C(n - 1, k) = C(n, k)</code>（帕斯卡恒等式，必定严丝合缝）。</li></ul>
+<h3 id="实务推导-1常规复式-三连肖-羊马蛇龙兔-共-5-肖各-100以-2027-丁未羊年为例羊为主肖">实务推导 1：常规复式 <code>三连肖 羊马蛇龙兔 共 5 肖各 100</code>（以 2027 丁未羊年为例，羊为主肖）</h3>
+<ol><li>总注数：<code>C(5, 3) = 10</code> 注，总本金 <code>1,000</code>；</li><li>含羊（带主肖档）：固定羊，从「马蛇龙兔」4 肖选 2 个 → <code>C(4, 2) = 6</code> 注；</li><li>不含羊（常规档）：从「马蛇龙兔」4 肖选 3 个 → <code>C(4, 3) = 4</code> 注；</li><li>核验：<code>6 + 4 = 10</code> 注。开奖后若仅开出「马、蛇、龙」，命中的是 <strong>1 注常规高赔率档</strong>；若开出「羊、马、蛇」，命中的是 <strong>1 注带主肖低赔率档</strong>！</li></ol>
+<h3 id="实务推导-2胆拖-三连肖-马蛇拖其它-10-个肖各-130对比-2026-马年-vs-2027-羊年">实务推导 2：胆拖 <code>三连肖 马蛇拖其它 10 个肖各 130</code>（对比 2026 马年 vs 2027 羊年）</h3>
+<p>这是高频报单里最经典的跨年陷阱：</p>
+<ul><li><strong>在 2026 丙午马年（至 2027-02-05 除夕）</strong>：本命主肖是「马」，而「马」就在 2 个胆里！这意味着每一注都必定包含马 → <strong>10 注全部为带主肖档（10 主 + 0 常规）</strong>。</li><li><strong>在 2027 丁未羊年（2027-02-06 正月初一起）</strong>：本命主肖切成了「羊」，「马」和「蛇」两个胆都不是主肖，反倒是 10 个拖肖里藏着 1 个「羊」！因此同样这 10 注会拆成：<strong>仅 1 注「马+蛇+羊」为带主肖档，其余 9 注全部为常规高赔率档（1 主 + 9 常规）</strong>！</li><li>详细换肖时间点与全表请对照 <a href="https://808008080.xyz/a/2026-horse-to-2027-goat-lunar-zodiac-shift?utm_source=github" target="_blank" rel="noopener noreferrer">2027 丁未羊年换肖对照表</a>。</li></ul>
+<h2 id="三实战算账第-2-坑连尾带-0-尾双档拆分">三、实战算账第 2 坑：连尾「带 0 尾」双档拆分</h2>
+<p>连尾的逻辑和连肖正好相反，但数学拆档公式一模一样：</p>
+<ul><li><strong>为什么 0 尾要单独拆档？</strong> 1 尾到 9 尾在 <code>01–49</code> 里各占 <strong>5 个号码</strong>（例如 8 尾 = <code>08/18/28/38/48</code>），唯有 <strong>0 尾只有 4 个号码</strong>（<code>10/20/30/40</code>，因为没有 00 号也没有 50 号）。因此包含 0 尾的组合中奖难度更高，对应<strong>「带零尾」高赔率档位</strong>！</li><li><strong>手算例</strong>：<code>三连尾复式 0、2、5、8、9 尾各 50</code>（共 5 个尾，含 0 尾）：</li><li>总注数：<code>C(5, 3) = 10</code> 注，总本金 <code>500</code>；</li><li><strong>带 0 尾档</strong>：固定 0 尾，从「2、5、8、9」选 2 个 → <code>C(4, 2) = 6</code> 注；</li><li><strong>常规无 0 尾档</strong>：从「2、5、8、9」选 3 个 → <code>C(4, 3) = 4</code> 注。</li><li><strong>胆拖特例</strong>：<code>三连尾 0 尾胆拖 2、4、6、8 尾各 100</code> → 0 尾做胆，全部 <code>C(4, 2) = 6</code> 注均为<strong>带零尾高赔率档</strong>。</li></ul>
+<h2 id="四实战算账第-3-坑三中二与二中特实开双档中奖注数怎么手算">四、实战算账第 3 坑：三中二与二中特「实开双档中奖注数」怎么手算？</h2>
+<p>很多人会算买了几注，但开奖后看着自己选的 6 个码中了 3 个正码（或中了 2 平 + 1 特），不知道到底中了几注「中二」、几注「全中」。记住这套精确拆分公式：</p>
+<h3 id="三中二复式选-n-个号码开奖前-6-个正码中了-h-个不含特码">1. 三中二复式（选 <code>n</code> 个号码，开奖前 6 个正码中了 <code>h</code> 个，不含特码）</h3>
+<ul><li>若 <code>h &lt; 2</code>：0 注中奖；</li><li>若 <code>h = 2</code>：恰好凑齐 2 个中奖码 + 从其余 <code>n - 2</code> 个未中码里任选 1 个 → 中 <strong><code>C(2, 2) × C(n - 2, 1) = n - 2</code> 注「中二」</strong>，0 注「全中」；</li><li>若 <code>h ≥ 3</code>：</li><li><strong>三中二「全中（中三）」注数</strong>：<code>C(h, 3)</code></li><li><strong>三中二「中二」注数</strong>：<code>C(h, 2) × C(n - h, 1)</code></li></ul>
+<p><strong>具体数字验算</strong>：某人买 <code>三中二复式 01、07、13、25、37、49</code>（<code>n = 6</code>，共 <code>C(6, 3) = 20</code> 注），当期前 6 个正码开出了 <code>01、13、37</code>（命中 <code>h = 3</code> 个）：</p>
+<ul><li>全中（中三）注数 = <code>C(3, 3) = 1</code> 注；</li><li>中二注数 = <code>C(3, 2) × C(6 - 3, 1) = 3 × 3 = 9</code> 注；</li><li>合计命中 10 注（1 注按全中高赔算 + 9 注按中二赔率算），其余 10 注未中！新手最常犯的错就是以为只中了 1 注全中，漏算了旁边那 9 注中二。</li></ul>
+<h3 id="二中特复式选-n-个号码开奖命中-p-个平码s-个特码其中-s-0-1">2. 二中特复式（选 <code>n</code> 个号码，开奖命中 <code>p</code> 个平码、<code>s</code> 个特码，其中 <code>s ∈ {0, 1}</code>）</h3>
+<ul><li><strong>中二（两球均为平码）注数</strong>：<code>C(p, 2)</code>（按「中平」赔率算）；</li><li><strong>中特（一平一特）注数</strong>：若 <code>s = 1</code> 则为 <code>p</code> 注，否则 0 注（按「中特」赔率算）。</li></ul>
+<p><strong>具体数字验算</strong>：选 6 码买二中特复式（<code>C(6, 2) = 15</code> 注），开奖中了 2 个平码 + 1 个特码（<code>p = 2, s = 1</code>）：</p>
+<ul><li>中平注数 = <code>C(2, 2) = 1</code> 注；</li><li>中特注数 = <code>2 × 1 = 2</code> 注；</li><li>合计中奖 3 注，两档赔率分别乘单注金额再相加。</li></ul>
+<h2 id="五防手算翻车的实用校验工具">五、防手算翻车的实用校验工具</h2>
+<ol><li><strong>单笔快速验算</strong>：直接用本站免登录的 <a href="https://808008080.xyz/tools/calculator?utm_source=github" target="_blank" rel="noopener noreferrer">复式注数表与胆拖计算器</a>，支持连码、连肖自动拆主肖、连尾自动拆 0 尾以及五至十二不中，并且内置「输入开奖 7 球模拟中奖注数」，能直接验证上面的双档中奖结果；</li><li><strong>退水与盈亏核算</strong>：算出注数和本金后，可一键跳转 <a href="https://808008080.xyz/tools/rebate?utm_source=github" target="_blank" rel="noopener noreferrer">退水(FS)与 49 和局计算器</a> 试算回水与净盈亏（公式详解见 <a href="https://808008080.xyz/a/number-49-tie-and-rebate-settlement-guide?utm_source=github" target="_blank" rel="noopener noreferrer">退水与 49 和局完全公式手册</a>）；</li><li><strong>日常批量三区对账</strong>：若每期需要处理几十到上百笔混排口语胆拖与双档开奖核对，<a href="https://808008080.xyz/products?utm_source=github" target="_blank" rel="noopener noreferrer">速录宝</a> 客户端已内置全部 80+ 玩法自动拆档与开奖整行标红核算，可在官方群 <code>@lhczhld</code> 获取完整安装包免费体验。</li></ol></div>
+      <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
+          <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
+          <div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：胆拖报单里如果客户不小心把同一个生肖同时写进了胆和拖，怎么算？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">数学上胆与拖必须互斥（不能重复）。正规处理方式是先将拖列表中与胆重复的生肖自动去重，再按去重后的实际拖数 T 代入 C(T, K - D) 计算，并向申报人回复确认去重后的实际注数与总额。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：三中二复式 6 个号码开奖中了 3 个平码，为什么不是只中 1 注？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">6 个码一共拆成了 C(6, 3) = 20 组三码组合。其中 3 个中奖码自己组成 C(3, 3) = 1 组「全中」；任意 2 个中奖码再搭配 1 个未中码，还会组成 C(3, 2) × C(3, 1) = 9 组「中二」。因此共命中 1 注全中 + 9 注中二。</div>
+                </div><div style="margin-bottom:14px;">
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：连肖带主肖是赔率变低，为什么连尾带 0 尾反而是赔率变高？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">完全由号码数量决定。当年本命主肖占 5 个号码（其余 11 肖各 4 个），包含主肖更容易中，所以赔率低于常规档；而 0 尾只有 10、20、30、40 共 4 个号码（1–9 尾各 5 个），包含 0 尾更难中，所以赔率高于常规档。</div>
+                </div>
+        </section>
+
+      <div style="margin-top:28px;padding:18px 20px;border-radius:16px;background:#F5F8FC;border:1px solid rgba(46,111,209,0.2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <strong style="display:block;font-size:15px;color:var(--ink-1);">下载速录宝完整客户端，拿日常真实报单免费体验</strong>
+          <span style="font-size:13px;color:var(--ink-3);">支持 Win10/11 连最新版微信自动收单、独立窗口双击手动录单与安卓 APK 随身统计。</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-sec" href="https://808008080.xyz/samples?utm_source=github" rel="noopener">36 条口语拆单样例</a>
+          <a class="btn btn-primary" href="https://808008080.xyz/products?utm_source=github" rel="noopener">前往速录宝官网下载中心 →</a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      本文档同步自 <a href="https://808008080.xyz/?utm_source=github" rel="noopener">速录宝官网 (808008080.xyz)</a> · <a href="https://bryanvalenzuelavsab.github.io/">返回开放手册目录</a>
+    </footer>
+  </main>
+</body>
+</html>
