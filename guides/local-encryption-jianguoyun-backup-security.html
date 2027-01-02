@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>六合彩统计账本防泄露防丢失指南：纯本地加密与个人坚果云备份实操</title>
-  <meta name="description" content="拆解云端托管统计工具的数据隐患与本地电脑硬盘损坏风险，给出纯本地加密账本的目录管理、3-2-1 备份纪律、个人坚果云绑定防冲突技巧，以及换机换绑与硬盘故障恢复完整 SOP。" />
+  <title>六合彩统计账本防丢防泄露：纯本地加密与个人坚果云配置 — 速录宝</title>
+  <meta name="description" content="分析云端托管记账的隐私隐患与系统盘重装丢账风险，详解速录宝纯本地加密目录放法、个人坚果云 WebDAV 应用密码配置、避免同步冲突的备份习惯，以及换新电脑五分钟恢复步骤。" />
   <link rel="canonical" href="https://808008080.xyz/a/local-encryption-jianguoyun-backup-security" />
   <link rel="icon" type="image/png" href="https://img.808008080.xyz/app-icon.png" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="六合彩统计账本怎么防丢失防泄露？纯本地加密架构、3-2-1 备份与个人坚果云配置指南" />
-  <meta property="og:description" content="拆解云端托管统计工具的数据隐患与本地电脑硬盘损坏风险，给出纯本地加密账本的目录管理、3-2-1 备份纪律、个人坚果云绑定防冲突技巧，以及换机换绑与硬盘故障恢复完整 SOP。" />
+  <meta property="og:title" content="统计账本怎么防丢防泄露？纯本地加密与个人坚果云备份指南" />
+  <meta property="og:description" content="分析云端托管记账的隐私隐患与系统盘重装丢账风险，详解速录宝纯本地加密目录放法、个人坚果云 WebDAV 应用密码配置、避免同步冲突的备份习惯，以及换新电脑五分钟恢复步骤。" />
   <meta property="og:url" content="https://808008080.xyz/a/local-encryption-jianguoyun-backup-security" />
   <meta property="og:image" content="https://img.808008080.xyz/media/img-44ce4f421ba7643a8880.webp" />
   <style>
@@ -311,55 +311,47 @@
   <main class="wrap">
     <article class="card" style="margin-top:8px;padding:30px 32px;">
       <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
-      <h1>六合彩统计账本怎么防丢失防泄露？纯本地加密架构、3-2-1 备份与个人坚果云配置指南</h1>
+      <h1>统计账本怎么防丢防泄露？纯本地加密与个人坚果云备份指南</h1>
       <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
         原文规范地址：<a href="https://808008080.xyz/a/local-encryption-jianguoyun-backup-security" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/local-encryption-jianguoyun-backup-security</a>
         &nbsp;｜&nbsp;
         <a href="https://808008080.xyz/zh-hant/a/local-encryption-jianguoyun-backup-security" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
       </div>
-      <div class="tldr-box"><strong>核心要点：</strong>统计账本最怕两件事：一是数据上传到第三方服务器导致隐私泄露或平台停服丢账，二是只存在一台电脑 C 盘里，重装系统或硬盘损坏一夜清零。最稳妥的架构是「软件默认纯本地加密存储 + 3-2-1 分层备份（非系统盘主库 + 个人坚果云加密同步 + 季度离线 U 盘归档）」，数据权 100% 掌握在自己手里。</div>
-      <img src="https://img.808008080.xyz/media/img-44ce4f421ba7643a8880.webp" alt="速录宝本地加密存储与三区盈亏结算总表" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
-      <section style="margin:20px 0;">
-          <h2 style="margin:0 0 10px;font-size:1.15rem;">核心维度对照表</h2>
-          <div class="table-scroll">
-            <table class="glass-table">
-              <thead><tr><th>数据存储方式</th><th>第三方/软件方能否接触账本</th><th>重装系统或硬盘故障抗灾能力</th><th>换新电脑迁移耗时</th></tr></thead>
-              <tbody><tr><td><strong>网页版 / 云账号托管工具</strong></td><td>高风险（数据落对方服务器）</td><td>依赖厂商不跑路、不停服</td><td>登录即看（但隐私完全不可控）</td></tr><tr><td><strong>普通本地软件无备份（放桌面/C盘）</strong></td><td>安全（仅本机）</td><td>极脆弱（系统重装即全丢）</td><td>硬盘坏则永久无法找回</td></tr><tr><td><strong>纯本地加密 + 个人坚果云备份（推荐）</strong></td><td>零经手（官方不触碰任何数据）</td><td>极强（本机 + 私人云盘双重留底）</td><td>3 分钟导入备份并换绑恢复全部客户档案</td></tr></tbody>
-            </table>
-          </div>
-        </section>
-      <div class="prose"><h2 id="一先认清两类真实事故泄露往往源于云端丢账往往源于放-c-盘">一、先认清两类真实事故：泄露往往源于云端，丢账往往源于放 C 盘</h2>
-<p>平时顺风顺水时没人把数据安全当回事，真正出事基本就两种结局：</p>
-<ol><li><strong>云端托管泄露或突然断服</strong>：部分需要注册账号、把每期订单实时传到网页后台的记账工具，表面上宣传「手机电脑随时登录同步」，代价却是你的客户名单、每期金额与历史往来账全躺在陌生人的数据库里——一旦服务器被查、被撞库或团队直接停服，你连导出历史数据的机会都没有。</li><li><strong>本机硬盘故障或误装系统</strong>：另一类极端是把本地软件直接解压在桌面或 <code>C:\Users\...</code> 下，从来不做导出备份。某天 Windows 更新蓝屏拿去电脑店一键重装 C 盘，半年积累的客户退水比例、自定义方言替换规则和未结往来账瞬间归零。</li></ol>
-<p>解决这个两难矛盾的唯一正解，就是<strong>「软件层坚持纯本地加密、官方永不经手 + 用户侧用个人私密网盘与离线介质做自主备份」</strong>。</p>
-<h2 id="二落地3-2-1-账本防丢纪律10-分钟配好管一整年">二、落地「3-2-1 账本防丢纪律」（10 分钟配好，管一整年）</h2>
-<p>在数据安全领域最经得起考验的是 <strong>3-2-1 原则</strong>（3 份副本、2 种不同介质、1 份异地留底）。套到日常六合彩统计记账里，具体动作极其简单：</p>
-<h3 id="主库落户非系统盘防重装-c-盘清零">1. 主库落户非系统盘（防重装 C 盘清零）</h3>
-<ul><li>安装或解压 <a href="https://808008080.xyz/p/sulubao-win" target="_blank" rel="noopener noreferrer">速录宝 Windows 电脑版</a> 时，<strong>绝对不要放在桌面或 C 盘根目录</strong>；</li><li>建一个干净的无特殊符号目录（例如 <code>D:\SuLuBao\</code>），这样即使哪天系统崩溃需要格式化重装 C 盘，D 盘的本地加密账本、客户档案与设置文件依然完好无损。</li></ul>
-<h3 id="绑定个人坚果云做自动加密异地留底">2. 绑定「个人坚果云」做自动加密异地留底</h3>
-<ul><li><strong>为什么推荐个人坚果云而不是随便找免费大网盘？</strong> 坚果云支持标准 WebDAV 协议与增量文件夹同步、无流氓弹窗广告、免费额度对纯文本/加密数据库体量（通常几 MB 到几十 MB）完全够用，而且<strong>账号与密码 100% 归你自己所有</strong>；</li><li><strong>关键安全提醒</strong>：软件在写入本地账本时已完成本地加密，同步到你的个人坚果云后依然是密文状态；速录宝官方服务器在整个过程中既不知道你的坚果云账号，也完全不接触同步数据流。</li></ul>
-<h3 id="每月一次离线-u-盘冷归档">3. 每月一次离线 U 盘冷归档</h3>
-<ul><li>每月最后一天开奖结完账后，花 30 秒把导出目录整体拷一份进一只专用的加密 U 盘（与主力电脑分开存放），防极端勒索病毒或误删覆盖。</li></ul>
-<h2 id="三个人坚果云配置与防同步冲突的-4-个实操细节">三、个人坚果云配置与防同步冲突的 4 个实操细节</h2>
-<p>不少人配完网盘同步后出现过「数据库被锁」或生成一堆「冲突副本」文件，只要避开下面 4 个坑就能稳如磐石：</p>
-<ol><li><strong>不要直接把正在高频读写的数据库实时挂载进网盘同步目录</strong>：最稳的做法是让软件在 <code>D:\SuLuBao\</code> 顺畅运行，利用软件内置的<strong>定时/关闭时备份导出</strong>功能，把打包好的快照文件输出到坚果云同步文件夹（如 <code>D:\Jianguoyun\SLB_Backup\</code>）。这样彻底杜绝读写锁冲突；</li><li><strong>使用独立的「应用密码」而非主登录密码</strong>：如果通过 WebDAV 方式配置同步，在坚果云网页端「安全选项 → 第三方应用管理」里单独生成一个应用专用密码，安全且随时可撤销；</li><li><strong>保留最近 14–30 天的日期命名快照</strong>：不要每次备份都覆盖同一个文件名，按日期分份保留（例如 <code>2027-01-02</code>、<code>2027-01-03</code>），哪怕今天误删了某位客户记录，也能秒回退到昨天的干净快照；</li><li><strong>公用电脑严禁开启自动登录同步</strong>：仅在自己专用的主力电脑上登录个人坚果云，并给电脑 Windows 系统设置开机锁屏密码与 5 分钟离开自动锁屏。</li></ol>
-<h2 id="四实操演练电脑突然坏了-换新机如何-5-分钟无损恢复">四、实操演练：电脑突然坏了 / 换新机，如何 5 分钟无损恢复？</h2>
-<p>万一主力电脑主板烧毁或准备换一台新的 Win10/11 笔记本，按下面 5 步走完即可无缝复工：</p>
-<ol><li><strong>获取正版客户端</strong>：在新 Windows 10/11 电脑（或新安卓手机）上，通过唯一官方 Telegram 群 <code>@lhczhld</code> 下载最新完整客户端安装包，解压至新机 <code>D:\SuLuBao\</code> 目录；</li><li><strong>执行设备换绑</strong>：联系官方群内指引完成新旧设备换绑（Windows 电脑版与安卓 APK 均支持正常换机换绑，原有 365 天包换肖长期授权无缝延续）；</li><li><strong>拉取最新加密备份</strong>：登录你的个人坚果云下载最近一期备份快照（或插入离线 U 盘拷贝）；</li><li><strong>一键导入恢复</strong>：打开软件执行账本恢复/导入，核对三项核心资产是否完整回来——<strong>① 客户档案与独立退水(FS)设置；② 方言「替换设置」词典；③ 历史未结往来账余额</strong>；</li><li><strong>复核微信连接与三区定时截单</strong>：若使用电脑版自动收单，按 <a href="https://808008080.xyz/a/wechat-auto-stats-setup-guide" target="_blank" rel="noopener noreferrer">微信自动收单配置 SOP</a> 重新勾选监控白名单与 21:27 / 21:29 / 21:32 定时截单即可恢复常态。</li></ol>
-<h2 id="五日常防泄露的-3-条操作员个人纪律">五、日常防泄露的 3 条操作员个人纪律</h2>
-<p>软件架构再严密，操作环节也要守住习惯底线：</p>
-<ul><li><strong>对账截图打码敏感备注</strong>：往群里发公共战报图时隐藏私人往来总账，逐人回执一律私发对应本人；</li><li><strong>旧电脑转卖或送修前彻底清除</strong>：先完成新机恢复验收，再用安全擦除清理旧盘的账本与备份目录；</li><li><strong>警惕假冒「远程协助」与盗版破解包</strong>：官方人员绝不会主动私聊索要你的账本文件或要求远程操控你的电脑，任何非 <code>@lhczhld</code> 渠道流出的所谓「破解版」都可能暗藏木马偷窃本机账本与微信会话。</li></ul></div>
+      <div class="tldr-box"><strong>核心要点：</strong>拆清账本丢在 C 盘重装和泄在云端托管的两大隐患，手把手教你怎么把速录宝放 D 盘、配个人坚果云防同步冲突，以及换新机五分钟原样恢复。</div>
+      <img src="https://img.808008080.xyz/media/img-44ce4f421ba7643a8880.webp" alt="速录宝纯本地加密存储与三区盈亏结算总表实机界面" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      
+      <div class="prose"><p>平时收单一切顺当，几乎没人会想到备份两个字。真等到电脑蓝屏拿去修、师傅随手把 C 盘格掉重装，或者用着某个云端网页记账突然打不开登录页，半年积攒下来的申报人档案、每个人谈好的退水（FS）比例、自定义方言替换词和未结往来账一夜清空，那会儿拍大腿都来不及。</p>
+<p>账本安全说穿了就防两件事：<strong>别把数据交给陌生服务器，也别把鸡蛋只放在一台电脑的 C 盘里。</strong>把这两头都护住，其实花十分钟配一次就能踏实一整年。</p>
+<h2 id="一为什么宁可用本地加密也不把账本托管给网页端">一、为什么宁可用本地加密，也不把账本托管给网页端？</h2>
+<p>市面上有些工具打着「随时随地网页登录」的旗号，让你注册账号把每期单子实时传上对方后台。听着省事，背后的代价却很大——你的申报人名单、每期金额和历史明细全都存在别人的服务器上，一旦遇到服务器宕机、突然停服甚至数据泄露，你连把自己的旧账导出来的机会都没有。</p>
+<p>速录宝在数据归属上守得很死：无论 <a href="https://808008080.xyz/p/sulubao-win" target="_blank" rel="noopener noreferrer">Windows 电脑版</a> 还是 <a href="https://808008080.xyz/p/sulubao-apk" target="_blank" rel="noopener noreferrer">安卓 APK</a>，订单、申报人档案和替换规则默认<strong>全部加密保存在你自己设备的本地目录里</strong>，官方服务器从不接触、不上传、不留存任何一笔账目。隐私这头守住了，剩下的问题自然就落到第二头——万一自己电脑硬盘坏了、中了毒或者换新机怎么办？</p>
+<h2 id="二十分钟配齐三层防丢习惯">二、十分钟配齐三层防丢习惯</h2>
+<p>想让本地账本既私密又摔不烂，不用背什么复杂口诀，照着「主目录放 D 盘 + 私人网盘异地留底 + 月底 U 盘拷一份」这三步做就足够扎实。</p>
+<p><strong>第一步，程序和数据一定放非系统盘。</strong> 拿到速录宝安装包后，别图顺手直接解压在桌面或 C 盘。在 D 盘单独建一个干净目录（比如 <code>D:\SuLuBao\</code>），把程序放进去再顺手加进杀软白名单。这样就算哪天 Windows 更新挂了、必须重装系统格 C 盘，D 盘里的加密账本、申报人档案和配置全都纹丝不动。</p>
+<p><strong>第二步，绑一个自己注册的「个人坚果云」做异地留底。</strong> 为什么多数老手挑坚果云？它支持标准的 WebDAV 同步，界面干净没有杂七杂八的弹窗，而且账本快照通常只有几兆到几十兆，个人免费额度用很久都绰绰有余。最关键的一点：<strong>坚果云账号和密码完全掌握在你自己手里</strong>，软件写出的又是本地加密后的密文文件，就算放在你自己的网盘里，官方服务器同样碰不到半个字节。</p>
+<p><strong>第三步，每月月底顺手拷一份到离线 U 盘。</strong> 每月最后一天结完账，花三十秒把当月导出的备份文件拷进一只专用 U 盘收进抽屉。万一碰到极端情况比如误删整个同步目录或者电脑遭勒索病毒，抽屉里那只不联网的 U 盘就是最后一道护城河。</p>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>存法对比</th><th>第三方能否看到账本</th><th>重装系统或硬盘坏了怎么办</th><th>换新电脑恢复耗时</th></tr></thead><tbody><tr><td>网页版 / 云端托管</td><td>数据在厂商服务器，不可控</td><td>停服或失联则难以取回</td><td>依赖对方账号在线</td></tr><tr><td>装在桌面或 C 盘无备份</td><td>仅在本机</td><td>格 C 盘或坏盘直接清零</td><td>无法恢复</td></tr><tr><td>放 D 盘 + 个人坚果云 + U 盘</td><td>官方零经手，全程掌握在自己手里</td><td>本机、私人网盘、U 盘三处互保</td><td>约 5 分钟导入并换绑复工</td></tr></tbody></table></div>
+<h2 id="三配个人坚果云时避开最容易踩的四个小坑">三、配个人坚果云时，避开最容易踩的四个小坑</h2>
+<p>既然个人坚果云这么省心，为什么有人配完之后文件夹里莫名其妙冒出一堆「冲突副本」，甚至偶尔提示文件被占用？八成踩在了下面这几个细节上。</p>
+<p>第一，<strong>别把软件正在实时读写的运行目录直接塞进网盘实时同步</strong>。收单高峰期账本每秒都在写入，网盘客户端同时去抓文件很容易撞锁。最稳的做法是让速录宝安安静静跑在 <code>D:\SuLuBao\</code>，通过软件自带的备份导出功能，把打包好的快照文件存进坚果云备份文件夹（比如 <code>D:\Jianguoyun\SLB_Backup\</code>），既顺滑又零冲突。</p>
+<p>第二，<strong>在坚果云里单独生成「应用密码」</strong>。打开坚果云网页版的「安全选项 → 第三方应用管理」，给备份建一个独立应用密码，别直接把主账号登录密码到处填，以后换机或停用随时能单独作废。</p>
+<p>第三，<strong>备份文件按日期留存，别总覆盖同一个名字</strong>。留着最近半个月到三十天的日期快照（例如 <code>2027-01-02</code>、<code>2027-01-03</code>），哪天手滑误删了某位申报人的档案，退回昨天那份快照就能救回来。</p>
+<p>第四，<strong>只在自己专用的主力电脑登录网盘同步</strong>，顺手给 Windows 设好开机密码和离开自动锁屏，千万别在借用的公用电脑上挂自动同步。</p>
+<h2 id="四真碰上换新机或主板坏了五分钟怎么原样复工">四、真碰上换新机或主板坏了，五分钟怎么原样复工？</h2>
+<p>平时备份配好了，真遇到突发状况反而不慌。换一台新的 Win10/11 电脑（或新安卓手机），按顺序走完下面几步就能接着收单：</p>
+<ol><li>先去唯一官方 Telegram 群 <code>@lhczhld</code> 下载最新完整安装包，照旧装进新机的 <code>D:\SuLuBao\</code> 目录；</li><li>按群内指引完成设备换绑（Windows 电脑版和安卓 APK 都支持换绑，长期授权剩余天数原样延续）；</li><li>登录你的个人坚果云拉回最新一期加密备份，或者插上离线 U 盘拷出来；</li><li>打开软件导入恢复，当场抽查三样核心资产——<strong>申报人档案与退水（FS）设置、自定义替换词典、历史未结往来账</strong>；</li><li>如果用电脑版连微信自动收单，再顺着 <a href="https://808008080.xyz/a/wechat-auto-stats-setup-guide" target="_blank" rel="noopener noreferrer">微信自动收单实用指南</a> 复核一遍「监控管理」白名单和三区定时截单时间，就可以正常开工。</li></ol>
+<p>平时发群里的公共开奖战报图时，记得别把私人往来总账截进去；旧电脑送修或转让前，确认新机账本已经验完可用，再把旧硬盘里的软件目录和备份快照彻底删净。做好「本地放 D 盘、私人网盘留底、月底 U 盘归档」这三件事，不管系统怎么折腾、电脑怎么换，你的账本永远只听你一个人的。</p></div>
       <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
           <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
           <div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：如果我不注册坚果云，软件能正常保存数据吗？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">完全可以。坚果云只是可选的个人异地备份工具，不绑定坚果云时软件所有账本、客户档案与设置同样 100% 加密保存在你本机硬盘里；只是建议你至少定期手工导出备份到 U 盘，以防硬盘物理损坏。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：不注册坚果云，速录宝能正常保存订单和申报人档案吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">完全可以。坚果云只是可选的个人异地备份方案，不绑定时所有订单、申报人档案和设置一样 100% 加密保存在本机硬盘里；建议至少定期手工导出备份到 U 盘，以防硬盘物理损坏。</div>
                 </div><div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：安卓 APK 手机版的账本能用同样的方法备份防丢吗？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">可以。安卓 APK 支持随时导出加密账本备份文件，你可以定期发到自己的个人坚果云或电脑本地目录归档，换新安卓手机或需要汇总进 Windows 电脑版时一键导入即可。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：安卓 APK 手机版的账本也能这样备份防丢吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">可以。安卓 APK 支持随时导出加密账本备份文件，你可以定期存进自己的个人坚果云或传回电脑本地目录保存，换新安卓手机或需要合并进电脑版时直接导入即可。</div>
                 </div><div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：把软件装在 D 盘后，重装 C 盘 Windows 系统会丢账本吗？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">只要装机时只格式化 C 盘、不动 D 盘，且你事先把软件目录与备份快照都放在 D 盘（或坚果云里），重装完系统后直接从备份恢复即可，不会丢失历史客户档案与账目。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：软件装在 D 盘后，重装 C 盘系统会丢数据吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">只要重装时只格式化 C 盘、不动 D 盘，放进 D 盘独立文件夹里的速录宝目录和历史备份都会完整留存，装好系统后直接打开或导入备份即可接着用。</div>
                 </div>
         </section>
 
