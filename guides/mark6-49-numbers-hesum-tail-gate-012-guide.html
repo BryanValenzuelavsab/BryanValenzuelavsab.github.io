@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>六合彩 49 码合数单双、头尾、门段与 012 路怎么算？（含 01/40/49 纠错）</title>
-  <meta name="description" content="一文校准网上错漏百出的 49 码数学属性表：精确定义合数 01–13、合单合双、0–4 头、0–9 尾、1–5 门不等长边界、012 路余数与 15 个数学质数，重点纠偏 01、40、49 三个最高频错算号码。" />
+  <title>六合彩 49 码合数、头尾、五门与 012 路算法（01/40/49 纠错）</title>
+  <meta name="description" content="纠偏网上流传的 49 码属性错表，讲清 40 与 39 的合数算法、合大合小 24:24 分界、01 非质数、五门 9+9+9+9+13 结构、0 头与 0 尾不对称及 012 路完整码表。" />
   <link rel="canonical" href="https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide" />
   <link rel="icon" type="image/png" href="https://img.808008080.xyz/app-icon.png" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="六合彩 49 码合数单双、头尾数、门段与 012 路完全图鉴（含 01 / 40 / 49 常见误区纠偏）" />
-  <meta property="og:description" content="一文校准网上错漏百出的 49 码数学属性表：精确定义合数 01–13、合单合双、0–4 头、0–9 尾、1–5 门不等长边界、012 路余数与 15 个数学质数，重点纠偏 01、40、49 三个最高频错算号码。" />
+  <meta property="og:title" content="49 码合数、头尾、五门与 012 路怎么算？避开 01/40/49 错表" />
+  <meta property="og:description" content="纠偏网上流传的 49 码属性错表，讲清 40 与 39 的合数算法、合大合小 24:24 分界、01 非质数、五门 9+9+9+9+13 结构、0 头与 0 尾不对称及 012 路完整码表。" />
   <meta property="og:url" content="https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide" />
   <meta property="og:image" content="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" />
   <style>
@@ -311,54 +311,42 @@
   <main class="wrap">
     <article class="card" style="margin-top:8px;padding:30px 32px;">
       <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
-      <h1>六合彩 49 码合数单双、头尾数、门段与 012 路完全图鉴（含 01 / 40 / 49 常见误区纠偏）</h1>
+      <h1>49 码合数、头尾、五门与 012 路怎么算？避开 01/40/49 错表</h1>
       <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
         原文规范地址：<a href="https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/mark6-49-numbers-hesum-tail-gate-012-guide</a>
         &nbsp;｜&nbsp;
         <a href="https://808008080.xyz/zh-hant/a/mark6-49-numbers-hesum-tail-gate-012-guide" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
       </div>
-      <div class="tldr-box"><strong>核心要点：</strong>网上流传的很多 49 码属性截图存在多处硬伤：错把 01 当质数、把 40 的合数当 0、漏算 5 门多出的 4 个码、把 49 号塞进常规合单统计。本文用严格数学定义给出合数、头尾、门段、012 路与质合的唯一准确分区，并逐一纠偏 01 / 40 / 49 三大高频误区。</div>
-      <img src="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" alt="六合彩 49 码合数单双、头尾数、门段与 012 路怎么算？（含 01/40/49 常见误区纠错） — 速录宝六合彩录单与免费走势工具" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
-      <section style="margin:20px 0;">
-          <h2 style="margin:0 0 10px;font-size:1.15rem;">核心维度对照表</h2>
-          <div class="table-scroll">
-            <table class="glass-table">
-              <thead><tr><th>数学属性维度</th><th>精确定义规则</th><th>码数分布结构</th><th>最高频易错边界</th></tr></thead>
-              <tbody><tr><td><strong>合数（01–13）</strong></td><td>十位数字 + 个位数字（不二次相加）</td><td>合 1 到合 13 共 13 组（合 5–9 各 5 码最多）</td><td>40 合数 = 4+0 = 4（合双/合小）；49 合数 = 13（唯一）</td></tr><tr><td><strong>合单 / 合双</strong></td><td>合数奇偶（常规两面排除 49）</td><td>合单 24 码 / 合双 24 码（另 49 和局）</td><td>01–48 严格 24:24 对称，49 在常规两面作和局</td></tr><tr><td><strong>合大 / 合小</strong></td><td>合数 07–12 为合大，01–06 为合小</td><td>合大 24 码 / 合小 24 码（另 49 和局）</td><td>注意分界线是 6 与 7 之间（合 7 属合大，非合 6）</td></tr><tr><td><strong>头数（0–4 头）</strong></td><td>两位数的十位数字</td><td>0 头 9 码（01–09），1–4 头各 10 码</td><td>0 头少 1 码（没有 00 号），故 0 头只有 9 个号</td></tr><tr><td><strong>尾数（0–9 尾）</strong></td><td>两位数的个位数字</td><td>0 尾 4 码（10/20/30/40），1–9 尾各 5 码</td><td>0 尾仅 4 码，连尾含 0 尾对应独立高赔率档</td></tr><tr><td><strong>五门（1–5 门）</strong></td><td>1–4 门每 9 码一段，5 门兜底剩余</td><td>1–4 门各 9 码，5 门共 13 码（37–49）</td><td>千万别误以为每门都是 10 码！</td></tr><tr><td><strong>七段（1–7 段）</strong></td><td>每 7 个连续自然数一段</td><td>7 段严格等长，每段 7 码（7×7=49）</td><td>唯一把 49 码完全均分的结构</td></tr><tr><td><strong>012 路（除 3 余数）</strong></td><td>号码除以 3 的余数（0 / 1 / 2）</td><td>0 路 16 码 / 1 路 17 码 / 2 路 16 码</td><td>49 = 3×16 + 1，故 1 路多出 49 号共 17 码</td></tr><tr><td><strong>数学质合数</strong></td><td>仅能被 1 和自身整除的大于 1 自然数</td><td>质数 15 码 / 合数 33 码 / 特殊数 1（01 号）</td><td>数学上 01 既不是质数也不是合数！</td></tr></tbody>
-            </table>
-          </div>
-        </section>
-      <div class="prose"><h2 id="一先纠偏-5-个在网上被抄烂了的错表硬伤">一、先纠偏 5 个在网上被抄烂了的「错表硬伤」</h2>
-<p>打开搜索引擎查 49 码属性表，十张老图里至少三张藏着错误。下面这 5 个高频翻车点，核对任何一张表前先扫一遍：</p>
-<h3 id="纠偏-140-号的合数到底是多少">纠偏 1：<code>40</code> 号的合数到底是多少？</h3>
-<ul><li><strong>错误写法</strong>：有人把 <code>40</code> 看成尾 0 就乱标成合 0 或合大。</li><li><strong>唯一正解</strong>：<code>合数 = 十位 + 个位 = 4 + 0 = 4</code>。因此 <code>40</code> 号是 <strong>合 4、合双、合小</strong>（同组的合 4 号码共 4 个：<code>04、13、22、31、40</code> 共 <strong>5 码</strong>！看吧，连顺手数都能漏掉 40，实际上 <code>04(0+4)、13(1+3)、22(2+2)、31(3+1)、40(4+0)</code> 整整 5 码）。</li></ul>
-<h3 id="纠偏-2合数超过-10-要不要再加一次比如-39-12-3">纠偏 2：合数超过 10 要不要再加一次（比如 <code>39 → 12 → 3</code>）？</h3>
-<ul><li><strong>绝对不要二次相加！</strong> 六合彩标准合数规则只做<strong>一次</strong>十位加个位：</li><li><code>39 → 3 + 9 = 12</code>（合 12、合双、合大，<strong>不是合 3 合单</strong>！）；</li><li><code>48 → 4 + 8 = 12</code>（合 12、合双、合大）；</li><li><code>49 → 4 + 9 = 13</code>（全场唯一合 13 号码！）。</li><li>如果有人按「二次缩位」把 39 算成合 3（合单），那 10、11、12、13 合数全都会奇偶反转，合单合双彻底崩盘。</li></ul>
-<h3 id="纠偏-301-号在数学上到底是不是质数">纠偏 3：<code>01</code> 号在数学上到底是不是质数？</h3>
-<ul><li><strong>不是！</strong> 严格初等数论定义：质数必须大于 1 且仅有 1 和自身两个正因数。因此 <code>01</code> 号<strong>既不是质数，也不是合数</strong>（独立归类为「单位 1」）。</li><li>1–49 中全部 <strong>15 个标准质数</strong>清单（背熟不踩坑）：<code>02、03、05、07、11、13、17、19、23、29、31、37、41、43、47</code>；</li><li>全部 <strong>33 个数学合数</strong>（别和上面「十位+个位的合数」混词！）：除 <code>01</code> 和上述 15 个质数之外的全部 33 个号码。</li></ul>
-<h3 id="纠偏-4合大-合小的-2424-分界线在哪">纠偏 4：「合大 / 合小」的 24:24 分界线在哪？</h3>
-<ul><li>很多人瞎猜 1–13 的中位数是 7，就把合 7 归成合小或和局。把 <code>01–48</code> 全部 48 个号码的合数实际点一遍就会发现：</li><li><strong>合 1–6（合小，共 24 码）</strong>：合 1(<code>01,10</code>=2) + 合 2(<code>02,11,20</code>=3) + 合 3(<code>03,12,21,30</code>=4) + 合 4(<code>04,13,22,31,40</code>=5) + 合 5(<code>05,14,23,32,41</code>=5) + 合 6(<code>06,15,24,33,42</code>=5) → <code>2+3+4+5+5+5 = 24</code> 码！</li><li><strong>合 7–12（合大，共 24 码）</strong>：合 7(<code>07,16,25,34,43</code>=5) + 合 8(<code>08,17,26,35,44</code>=5) + 合 9(<code>09,18,27,36,45</code>=5) + 合 10(<code>19,28,37,46</code>=4) + 合 11(<code>29,38,47</code>=3) + 合 12(<code>39,48</code>=2) → <code>5+5+5+4+3+2 = 24</code> 码！</li><li><strong><code>49</code> 号（合 13）</strong>：正好单独拎出来作常规两面和局退本！<code>24 + 24 + 1 = 49</code>，数学对称到极致。</li></ul>
-<h3 id="纠偏-5五门15-门不是每门-10-码而是9-9-9-9-13">纠偏 5：五门（1–5 门）不是每门 10 码，而是「9 + 9 + 9 + 9 + 13」</h3>
-<ul><li><strong>1 门（9 码）</strong>：<code>01–09</code></li><li><strong>2 门（9 码）</strong>：<code>10–18</code></li><li><strong>3 门（9 码）</strong>：<code>19–27</code></li><li><strong>4 门（9 码）</strong>：<code>28–36</code></li><li><strong>5 门（13 码）</strong>：<code>37–49</code>（因 49 不能被 5 整除，行业惯例把 37–49 全归 5 门；若需要严格等长分组，应使用 <strong>7 段</strong>：每段 7 码，<code>01-07</code>、<code>08-14</code>、<code>15-21</code>、<code>22-28</code>、<code>29-35</code>、<code>36-42</code>、<code>43-49</code>）。</li></ul>
-<h2 id="二012-路与头尾数完整速查表直接核对不翻书">二、012 路与头尾数完整速查表（直接核对不翻书）</h2>
-<h3 id="012-路号码除以-3-的余数永久不变">1. 012 路（号码除以 3 的余数，永久不变）</h3>
-<ul><li><strong>0 路（余 0，16 码）</strong>：<code>03、06、09、12、15、18、21、24、27、30、33、36、39、42、45、48</code></li><li><strong>1 路（余 1，17 码）</strong>：<code>01、04、07、10、13、16、19、22、25、28、31、34、37、40、43、46、49</code></li><li><strong>2 路（余 2，16 码）</strong>：<code>02、05、08、11、14、17、20、23、26、29、32、35、38、41、44、47</code></li></ul>
-<h3 id="头数04-头与尾数09-尾不对称要点">2. 头数（0–4 头）与尾数（0–9 尾）不对称要点</h3>
-<ul><li><strong>头数</strong>：<code>0 头</code> 只有 <strong>9 码</strong>（<code>01–09</code>），<code>1 头</code>（<code>10–19</code>）、<code>2 头</code>（<code>20–29</code>）、<code>3 头</code>（<code>30–39</code>）、<code>4 头</code>（<code>40–49</code>）各 <strong>10 码</strong>（<code>9 + 10×4 = 49</code>）；</li><li><strong>尾数</strong>：<code>0 尾</code> 只有 <strong>4 码</strong>（<code>10、20、30、40</code>），<code>1–9 尾</code> 各 <strong>5 码</strong>（<code>4 + 5×9 = 49</code>）；</li><li><strong>尾大 / 尾小（常规两面排除 49）</strong>：<code>尾小（0–4 尾）</code> = <code>4 + 5×4 = 24</code> 码；<code>尾大（5–9 尾，不含 49）</code> = <code>5×4 + 4 = 24</code> 码，恰好又是一组完美的 <code>24 + 24 + 1(49和局) = 49</code> 对称分区！</li></ul>
-<h2 id="三在线一键检索与多维交集筛号">三、在线一键检索与多维交集筛号</h2>
-<p>上面所有 11 大类属性（生肖、波色半波、单双大小、合数 01–13、头尾、五门七段、012 路、质合、纳音五行、琴棋书画、四季、家野前后天地阴阳）全部由确定性数学引擎实时校验，没有任何人工手敲错表风险：</p>
-<ul><li>查任意单个号码的完整身份证：直接打开本站免登录的 <a href="https://808008080.xyz/attributes" target="_blank" rel="noopener noreferrer">49 个号码全属性检索总表</a>；</li><li>把合单、012 路、红蓝绿波、头尾数做多条件交集或杀码组合：直接打开 <a href="https://808008080.xyz/tools/picker" target="_blank" rel="noopener noreferrer">在线挑码与杀码助手</a>，点选条件秒出精确码单并支持一键带入 <a href="https://808008080.xyz/tools/calculator" target="_blank" rel="noopener noreferrer">复式计算器</a> 验算；</li><li>如果日常需要批量识别含复杂合单/波色/尾数交集口语的聊天报单，<a href="https://808008080.xyz/products" target="_blank" rel="noopener noreferrer">速录宝</a> 客户端内置同样的全属性交集校验逻辑，彻底杜绝手工查错表导致的对账事故。</li></ul></div>
+      <div class="tldr-box"><strong>核心要点：</strong>网上流传的老图常把 01 当质数、把 39 二次相加成合 3、把五门当成每门 10 码。用清晰数字一次校对合数、头尾、门段、012 路与质合，查表再不踩坑。</div>
+      <img src="https://img.808008080.xyz/media/img-454f4cf18a66bee15a47.webp" alt="六合彩 49 码合数单双、头尾数、门段与 012 路属性速查" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
+      
+      <div class="prose"><p>在网上随便搜一张「49 码全属性速查图」，十张老图里至少有三张藏着硬伤：有的把 <code>39</code> 的合数二次相加算成合 3，有的把 <code>01</code> 划进质数凑出 16 个，还有的拍脑袋以为「五门」就是每门 10 个号。</p>
+<p>平时图省事拿错图对账，遇到冷门条件单（比如 <code>红波合单</code>、<code>5 门</code>、<code>质数</code>），算出来的码数和别人差出一两个号，开奖后准会扯皮。其实这些数字属性全都焊死在 <code>01–49</code> 自身上，跨一百年都不会随换肖改动，花三分钟把五个最容易出错的角落校准，一辈子不翻车。</p>
+<h2 id="一先校正网上抄烂的五个错表硬伤">一、先校正网上抄烂的五个错表硬伤</h2>
+<p><strong>硬伤 1：<code>40</code> 号的合数不是 0，也不是合大。</strong> 合数只做一件事——十位数字加个位数字，所以 <code>40</code> 的合数是 <code>4 + 0 = 4</code>，妥妥归在 <strong>合 4、合双、合小</strong> 里。顺手点一遍合 4 家族：<code>04、13、22、31、40</code> 一共 5 个码，手数最容易漏掉末尾那个 <code>40</code>。</p>
+<p><strong>硬伤 2：合数超过 10 绝不二次相加。</strong> 有人看见 <code>39 → 3 + 9 = 12</code> 顺手又把 <code>1 + 2</code> 缩成了 <code>3</code>。千万别这么干！六合彩标准合数只加一次，范围是 <strong>合 1 到合 13</strong>：<code>39</code> 是合 12（合双、合大），<code>48</code> 是合 12（合双、合大），<code>49</code> 是全场唯一的 <strong>合 13</strong>。一旦二次缩位，合 10 到合 13 奇偶全反，合单合双的对称性当场崩盘。</p>
+<p><strong>硬伤 3：「合大 / 合小」的 24:24 分界线在 6 和 7 之间。</strong> 很多人凭感觉猜 1 到 13 的中间是 7，就把合 7 塞进合小。实际把 <code>01–48</code> 逐个点一遍就一目了然：合 1 到合 6 分别是 2、3、4、5、5、5 码，加起来正好 <strong>24 码（合小）</strong>；合 7 到合 12 分别是 5、5、5、4、3、2 码，加起来也正好 <strong>24 码（合大）</strong>；剩下 <code>49</code> 号（合 13）单拎出来作常规两面和局。<code>24 + 24 + 1 = 49</code>，分毫不差。</p>
+<p><strong>硬伤 4：「五门」不是每门 10 码，而是 9、9、9、9、13。</strong> 因为 49 没法被 5 整除，行业惯例把前四门各定为 9 码（1 门 <code>01–09</code>、2 门 <code>10–18</code>、3 门 <code>19–27</code>、4 门 <code>28–36</code>），剩下的 <strong>13 个号（<code>37–49</code>）全归 5 门</strong>。如果想要严格等长的分段，应该看 <strong>七段</strong>——<code>7 × 7 = 49</code>，每段正好 7 码（<code>01–07</code> 一路排到 <code>43–49</code>）。</p>
+<p><strong>硬伤 5：<code>01</code> 既不是质数，也不是数学合数。</strong> 质数必须大于 1 且只能被 1 和自己整除，所以 49 个码里只有 <strong>15 个标准质数</strong>：<code>02、03、05、07、11、13、17、19、23、29、31、37、41、43、47</code>；除去 <code>01</code> 和这 15 个质数，剩下 <strong>33 个是数学合数</strong>（注意别和前面「十位加个位」的合数叫混了）。</p>
+<div class="glass-table-wrap"><table class="glass-table"><thead><tr><th>数字属性</th><th>唯一准确定义</th><th>码数分布</th><th>最容易算歪的边界</th></tr></thead><tbody><tr><td>合数（01–13）</td><td>十位 + 个位（仅加一次）</td><td>合 1–13，合 5–9 各 5 码最多</td><td><code>40</code> 为合 4；<code>39/48</code> 为合 12；<code>49</code> 为合 13</td></tr><tr><td>合单双 / 合大小</td><td>合 1–6 合小，合 7–12 合大</td><td>各 24:24 对称，另 49 和局</td><td>合 7 属合大，不是合小</td></tr><tr><td>头数（0–4 头）</td><td>十位数字</td><td>0 头 9 码，1–4 头各 10 码</td><td>没有 00 号，所以 0 头少 1 码</td></tr><tr><td>尾数（0–9 尾）</td><td>个位数字</td><td>0 尾 4 码，1–9 尾各 5 码</td><td>0 尾仅 <code>10/20/30/40</code>，带零尾独立高赔</td></tr><tr><td>五门 / 七段</td><td>1–4 门各 9 码，5 门 13 码</td><td>5 门占 37–49；七段每段 7 码</td><td>别把五门误记成每门 10 码</td></tr><tr><td>012 路</td><td>号码除以 3 的余数</td><td>0 路 16、1 路 17、2 路 16</td><td>49 除 3 余 1，故 1 路多出 1 码</td></tr><tr><td>质数 / 合数</td><td>严格数论质合</td><td>质数 15、合数 33、单位 1</td><td><code>01</code> 既非质数也非合数</td></tr></tbody></table></div>
+<h2 id="二012-路与头尾数速查永久不变">二、012 路与头尾数速查（永久不变）</h2>
+<p>理清上面的硬伤，顺手把日常最常用的 <strong>012 路</strong> 和 <strong>头尾不对称</strong> 存下来，查号不用再翻旧图：</p>
+<ul><li><strong>0 路（除 3 余 0，16 码）</strong>：<code>03、06、09、12、15、18、21、24、27、30、33、36、39、42、45、48</code></li><li><strong>1 路（除 3 余 1，17 码）</strong>：<code>01、04、07、10、13、16、19、22、25、28、31、34、37、40、43、46、49</code></li><li><strong>2 路（除 3 余 2，16 码）</strong>：<code>02、05、08、11、14、17、20、23、26、29、32、35、38、41、44、47</code></li></ul>
+<p>头数和尾数各藏着一处不对称：<code>0 头</code> 因为没有 00 号只有 <strong>9 码</strong>（<code>01–09</code>），<code>1</code> 到 <code>4 头</code> 各 <strong>10 码</strong>（<code>9 + 40 = 49</code>）；<code>0 尾</code> 因为没有 00 和 50 只有 <strong>4 码</strong>（<code>10、20、30、40</code>），<code>1</code> 到 <code>9 尾</code> 各 <strong>5 码</strong>（<code>4 + 45 = 49</code>）。有意思的是，看尾大小两面时，<code>尾小（0–4 尾）</code> 正好是 <code>4 + 5×4 = 24</code> 码，<code>尾大（5–9 尾排掉 49）</code> 也正好是 <code>5×4 + 4 = 24</code> 码，又一次严丝合缝回到 <code>24 + 24 + 1</code> 的完美对称。</p>
+<h2 id="三别再靠模糊老截图用动态全表直接核对">三、别再靠模糊老截图，用动态全表直接核对</h2>
+<p>比起翻相册里不知道哪年存下来的老截图，查任意一个号码的全部属性，直接打开本站免登录的 <a href="https://808008080.xyz/attributes" target="_blank" rel="noopener noreferrer">49 码全属性检索总表</a> 一键搜数字最省心；要把合单、012 路、波色和头尾叠加做交集筛选，用 <a href="https://808008080.xyz/tools/picker" target="_blank" rel="noopener noreferrer">在线挑码助手</a> 点几个标签秒出结果，还能直接带进 <a href="https://808008080.xyz/tools/calculator" target="_blank" rel="noopener noreferrer">复式胆拖计算器</a> 算注数。</p>
+<p>如果平时在群里经常收到类似「红波合单除 01 13」这种混搭多属性的报单，<a href="https://808008080.xyz/products" target="_blank" rel="noopener noreferrer">速录宝</a> 客户端内置同一套全属性交集核对规则，能把口语直接拆成准确单码入表，彻底避开看错老表的麻烦。记住一句心法：<strong>合数只加一次、0 头 9 码、0 尾 4 码、01 不进质数、5 门占 13 码</strong>，这五个数钉牢，查表就再也不会偏。</p></div>
       <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
           <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
           <div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：为什么网上有的表把 01 也标成了质数，到底是 15 个质数还是 16 个？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">严格数学定义中，质数必须大于 1，因此 01 既不是质数也不是合数，01–49 中只有 15 个标准质数（02, 03, 05, 07, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47）。部分老彩图把 01 误划入质数，实务使用前须先确认双方口径。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：为什么网上有的图把 01 也标成了质数，到底是 15 个还是 16 个？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">严格数学定义里质数必须大于 1，所以 01 既不是质数也不是合数，01–49 中只有 15 个标准质数（02, 03, 05, 07, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47）。部分老图习惯把 01 算进去，实务核对前先确认口径即可。</div>
                 </div><div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：号码 39 的合数到底是 12（合双）还是 3（合单）？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">是 12（合双、合大）。六合彩标准合数只把十位与个位相加一次（3+9=12），绝不二次缩位；只有这样 01–48 才能精确保持合单 24 码 / 合双 24 码、合小 24 码 / 合大 24 码的严格对称。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：39 号的合数到底是 12（合双）还是 3（合单）？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">是 12（合双、合大）。六合彩合数只做一次十位加个位（3 + 9 = 12），绝不二次相加，这样 01–48 才能保持合单双与合大小严格的 24:24 对称。</div>
                 </div><div style="margin-bottom:14px;">
-                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：合数、头尾、门段和 012 路在农历春节换肖时会跟着变吗？</strong>
-                  <div style="font-size:14px;color:var(--ink-2);">完全不变。这些属性全部只由数字 01–49 本身决定，跨年永久恒定；跨农历春节正月初一唯一会变动的只有十二生肖映射和六十甲子纳音五行。</div>
+                  <strong style="display:block;font-size:14.5px;color:var(--ink-1);margin-bottom:4px;">Q：合数、头尾、五门和 012 路在农历春节换肖时会变吗？</strong>
+                  <div style="font-size:14px;color:var(--ink-2);">完全不变。这些属性全部只由数字 01–49 本身决定，跨年永久不动；农历正月初一换肖只改动十二生肖映射和纳音五行。</div>
                 </div>
         </section>
 
