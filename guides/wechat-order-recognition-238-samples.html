@@ -301,9 +301,9 @@
       </a>
       <nav class="top-links" aria-label="快捷导航">
         <a class="top-link" href="https://bryanvalenzuelavsab.github.io/">← 手册首页</a>
-        <a class="top-link" href="https://808008080.xyz/tools/picker?utm_source=github" rel="noopener">在线挑码助手</a>
-        <a class="top-link" href="https://808008080.xyz/products?utm_source=github" rel="noopener">Win / 安卓方案</a>
-        <a class="top-cta" href="https://808008080.xyz/a/wechat-order-recognition-238-samples?utm_source=github" rel="noopener">在速录宝官网阅读 →</a>
+        <a class="top-link" href="https://808008080.xyz/tools/picker" rel="noopener">在线挑码助手</a>
+        <a class="top-link" href="https://808008080.xyz/products" rel="noopener">Win / 安卓方案</a>
+        <a class="top-cta" href="https://808008080.xyz/a/wechat-order-recognition-238-samples" rel="noopener">在速录宝官网阅读 →</a>
       </nav>
     </div>
   </header>
@@ -313,9 +313,9 @@
       <div class="kicker">速录宝实操指南 · 香港 / 新澳门 / 老澳门</div>
       <h1>六合彩聊天报单奇葩缩写怎么拆？精选 12 条高危口语原句实录与防错对照字典</h1>
       <div style="font-size:13px;color:var(--ink-3);margin-bottom:14px;">
-        原文规范地址：<a href="https://808008080.xyz/a/wechat-order-recognition-238-samples?utm_source=github" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/wechat-order-recognition-238-samples</a>
+        原文规范地址：<a href="https://808008080.xyz/a/wechat-order-recognition-238-samples" style="color:var(--brand-hover);text-decoration:none;font-weight:600;">https://808008080.xyz/a/wechat-order-recognition-238-samples</a>
         &nbsp;｜&nbsp;
-        <a href="https://808008080.xyz/zh-hant/a/wechat-order-recognition-238-samples?utm_source=github" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
+        <a href="https://808008080.xyz/zh-hant/a/wechat-order-recognition-238-samples" style="color:var(--brand-hover);text-decoration:none;">繁體中文版</a>
       </div>
       <div class="tldr-box"><strong>核心要点：</strong>真实聊天报单从来不是规整表格，而是夹杂着方言省略、乱序分隔符、生肖数字混排和自然口语条件的非标文本。下文直接取出 12 条源自速录宝 238 条实测样例库的高危原句，逐条拆解「人工为何容易算错 → 正确展开注数与总额 → 复核抓手」，并附常用口语缩写对照表。</div>
       <img src="https://img.808008080.xyz/media/img-8635d733923e0e61d1ca.webp" alt="速录宝独立高速录单窗口工具栏与快捷键" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:4px 0 16px;" loading="lazy" />
@@ -331,7 +331,7 @@
       <div class="prose"><h2 id="一为什么简单正则脚本一到真群里就频频翻车">一、为什么简单正则脚本一到真群里就频频翻车？</h2>
 <p>如果你以为解析聊天报单只是提取数字加金额，那连前 10 分钟都撑不过去。实战中客户发来的文字有 4 种极其折磨人的特征：</p>
 <ul><li><strong>分隔符五花八门</strong>：同一行里同时出现空格、点号 <code>.</code>、横杠 <code>-</code>、顿号 <code>、</code>、逗号、斜杠 <code>/</code> 甚至井号 <code>#</code>；</li><li><strong>主谓宾颠倒省略</strong>：有人先写区域再写玩法再写钱，有人先写金额再写号码，还有人用 <code>各</code>、<code>每</code>、<code>米</code>、<code>蚊</code>、<code>元</code>、<code>#</code> 代替金额；</li><li><strong>属性嵌套求交集</strong>：一句话里叠 3–4 个属性条件（比如「家禽的大的单的蓝」），甚至叠加「除去 49」「不要虎」这类排除词；</li><li><strong>数字与生肖/尾数混写</strong>：把生肖、单码、尾数揉在同一句不中或特码里，还经常自己写重号却不知道。</li></ul>
-<p>下面直接从 <a href="https://808008080.xyz/samples?utm_source=github" target="_blank" rel="noopener noreferrer">36 条精选公开样例</a>（源自软件内置 238 组样例库）中抽出 <strong>12 条最容易让人工算错账的高危原句</strong>，逐条解剖。</p>
+<p>下面直接从 <a href="https://808008080.xyz/samples" target="_blank" rel="noopener noreferrer">36 条精选公开样例</a>（源自软件内置 238 组样例库）中抽出 <strong>12 条最容易让人工算错账的高危原句</strong>，逐条解剖。</p>
 <h2 id="二12-条高危真实口语原句逐条拆解实录">二、12 条高危真实口语原句逐条拆解实录</h2>
 <h3 id="第一组自然语言多条件交集漏一个条件就错账">第一组：自然语言多条件交集（漏一个条件就错账）</h3>
 <p><strong>原句 01</strong>：<code>香 家禽的大的单的蓝各100</code></p>
@@ -346,7 +346,7 @@
 <ul><li><strong>校验动作</strong>：<code>01–20</code> 共 20 码，剔除 4 尾（<code>04、14</code>）余 <strong>18 码</strong>，总额 <code>1,800</code>。普通正则常把「除去 4 尾」里的「4」误抓成再买一次 04 号，反向加注。</li></ul>
 <h3 id="第三组连肖胆拖连尾带-0-尾与双档连码">第三组：连肖胆拖、连尾带 0 尾与双档连码</h3>
 <p><strong>原句 05</strong>：<code>澳门 三连肖 马蛇拖其它10个肖各130</code></p>
-<ul><li><strong>标准拆解</strong>：区域归新澳门，2 胆拖 10 肖展开 <code>C(10, 1) = 10</code> 注，总额 <code>1,300</code>；并按当年有效农历年自动区分带主肖赔率档（详见 <a href="https://808008080.xyz/a/mark6-multiple-banker-bet-table-formula?utm_source=github" target="_blank" rel="noopener noreferrer">复式与胆拖公式完全手册</a>）。</li></ul>
+<ul><li><strong>标准拆解</strong>：区域归新澳门，2 胆拖 10 肖展开 <code>C(10, 1) = 10</code> 注，总额 <code>1,300</code>；并按当年有效农历年自动区分带主肖赔率档（详见 <a href="https://808008080.xyz/a/mark6-multiple-banker-bet-table-formula" target="_blank" rel="noopener noreferrer">复式与胆拖公式完全手册</a>）。</li></ul>
 <p><strong>原句 06</strong>：<code>香 连肖二龙鼠 1000#</code></p>
 <ul><li><strong>易错点</strong>：把「二连肖」倒装写成「连肖二」，且金额后紧跟 <code>#</code> 符号代表「元/各」。正确拆解为香港 · 二连肖（龙、鼠）<strong>1 注，总额 1,000</strong>。</li></ul>
 <p><strong>原句 07</strong>：<code>香港 三连尾 028尾各50</code></p>
@@ -364,8 +364,8 @@
 <ul><li><strong>校验动作</strong>：一句并列两种玩法（「平尾」与「特码两面大单」），必须准确拆分为 2 笔独立订单（平尾 2 注 200 + 特大单 1 注 500 = 合计 700），不能把「各 100」错误套到后面的「特大单 500」上。</li></ul>
 <h2 id="三如何把本地方言土话也变成-100-稳定识别">三、如何把本地「方言土话」也变成 100% 稳定识别？</h2>
 <p>全国各地对同一玩法的叫法总有些微差异（比如有的地方把「特码」叫「特波」「波头」，把「五不中」简写成「5不」「五全不」，把「各 100」写成「每 100」「100 米」「100 文」）。实战中有两条固定经验：</p>
-<ol><li><strong>善用软件内的「替换设置」做词典映射</strong>：在 <a href="https://808008080.xyz/products?utm_source=github" target="_blank" rel="noopener noreferrer">速录宝</a> 独立录单与自动收单设置里，可以把你们当地独有的方言简写预先配成一对一替换规则（例如把特定别名自动转写为标准玩法名），保存后电脑版和后续录单永久生效；</li><li><strong>用「总注数 + 总额」做唯一硬核验</strong>：无论口语多奇葩，录单确认前永远看一眼右侧展开的<strong>注数 × 单注金额 = 订单总额</strong>，并通过回执把这串数字发给申报人确认。只要注数与总额对齐，哪怕原句写得再潦草，开奖后也不会扯皮。</li></ol>
-<p>更多 36 条精选对照与一键复制原句测试，可直接查看 <a href="https://808008080.xyz/samples?utm_source=github" target="_blank" rel="noopener noreferrer">口语报单拆单样例图鉴</a> 与 <a href="https://808008080.xyz/a/hk-macau-three-regions-80-playtypes?utm_source=github" target="_blank" rel="noopener noreferrer">80+ 玩法全口径手册</a>。</p></div>
+<ol><li><strong>善用软件内的「替换设置」做词典映射</strong>：在 <a href="https://808008080.xyz/products" target="_blank" rel="noopener noreferrer">速录宝</a> 独立录单与自动收单设置里，可以把你们当地独有的方言简写预先配成一对一替换规则（例如把特定别名自动转写为标准玩法名），保存后电脑版和后续录单永久生效；</li><li><strong>用「总注数 + 总额」做唯一硬核验</strong>：无论口语多奇葩，录单确认前永远看一眼右侧展开的<strong>注数 × 单注金额 = 订单总额</strong>，并通过回执把这串数字发给申报人确认。只要注数与总额对齐，哪怕原句写得再潦草，开奖后也不会扯皮。</li></ol>
+<p>更多 36 条精选对照与一键复制原句测试，可直接查看 <a href="https://808008080.xyz/samples" target="_blank" rel="noopener noreferrer">口语报单拆单样例图鉴</a> 与 <a href="https://808008080.xyz/a/hk-macau-three-regions-80-playtypes" target="_blank" rel="noopener noreferrer">80+ 玩法全口径手册</a>。</p></div>
       <section style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);">
           <h2 style="margin:0 0 12px;font-size:1.15rem;">常见问题解答</h2>
           <div style="margin-bottom:14px;">
@@ -386,14 +386,14 @@
           <span style="font-size:13px;color:var(--ink-3);">支持 Win10/11 连最新版微信自动收单、独立窗口双击手动录单与安卓 APK 随身统计。</span>
         </div>
         <div class="cta">
-          <a class="btn btn-sec" href="https://808008080.xyz/samples?utm_source=github" rel="noopener">36 条口语拆单样例</a>
-          <a class="btn btn-primary" href="https://808008080.xyz/products?utm_source=github" rel="noopener">前往速录宝官网下载中心 →</a>
+          <a class="btn btn-sec" href="https://808008080.xyz/samples" rel="noopener">36 条口语拆单样例</a>
+          <a class="btn btn-primary" href="https://808008080.xyz/products" rel="noopener">前往速录宝官网下载中心 →</a>
         </div>
       </div>
     </article>
 
     <footer>
-      本文档同步自 <a href="https://808008080.xyz/?utm_source=github" rel="noopener">速录宝官网 (808008080.xyz)</a> · <a href="https://bryanvalenzuelavsab.github.io/">返回开放手册目录</a>
+      本文档同步自 <a href="https://808008080.xyz/" rel="noopener">速录宝官网 (808008080.xyz)</a> · <a href="https://bryanvalenzuelavsab.github.io/">返回开放手册目录</a>
     </footer>
   </main>
 </body>
